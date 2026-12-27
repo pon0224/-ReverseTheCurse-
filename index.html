@@ -170,7 +170,7 @@
             padding: clamp(10px, 3cqh, 24px) clamp(12px, 3cqw, 32px);
             text-align: center;
             color: #fff;
-            width: min(75%, 380px);
+            width: min(88%, 460px);
             max-height: 85%;
             overflow-y: auto;
             box-sizing: border-box;
@@ -183,6 +183,10 @@
             letter-spacing: 0.03em;
             line-height: 1.6;
             white-space: pre-wrap;
+        }
+
+        .modal-text.single-line {
+            white-space: nowrap;
         }
 
         .modal-buttons {
@@ -973,7 +977,8 @@
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
             z-index: 10;
             text-align: left;
-            max-width: min(280px, 75cqw);
+            width: max-content;
+            max-width: min(400px, 88cqw);
             white-space: normal;
         }
 
@@ -1065,17 +1070,218 @@
             font-family: monospace;
         }
 
+        .q6-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            margin-top: clamp(2px, 0.8cqh, 6px);
+        }
+
+        .q6-title {
+            font-size: clamp(12px, 1.8cqw, 20px);
+            line-height: 1.3;
+            margin-bottom: clamp(4px, 1cqh, 8px);
+            text-align: center;
+        }
+
+        .q6-board {
+            width: min(100%, clamp(230px, 36cqw, 300px));
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            box-sizing: border-box;
+        }
+
+        .q6-header-row {
+            display: flex;
+            align-items: center;
+            padding-left: 30px;
+            margin-bottom: clamp(2px, 0.6cqh, 5px);
+            font-size: clamp(11px, 1.5cqw, 16px);
+            font-weight: bold;
+            line-height: 1.25;
+            box-sizing: border-box;
+        }
+
+        .q6-header-cell {
+            width: 42%;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .q6-header-spacer {
+            width: 16%;
+            flex-shrink: 0;
+        }
+
+        .q6-main-area {
+            display: flex;
+            align-items: stretch;
+            gap: 6px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .q6-loop-wrap {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            width: 24px;
+            padding: 8px 0 4px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        .q6-loop-rect {
+            position: relative;
+            width: 14px;
+            border: 1px solid #ffffff;
+            box-sizing: border-box;
+        }
+
+        .q6-loop-arrow {
+            position: absolute;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            overflow: visible;
+            pointer-events: none;
+        }
+
+        .q6-loop-arrow.up {
+            left: -0.5px;
+            transform: translate(-50%, -50%);
+        }
+
+        .q6-loop-arrow.down {
+            right: -0.5px;
+            transform: translate(50%, -50%);
+        }
+
+        .q6-rows {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(5px, 1.1cqh, 9px);
+            flex: 1;
+            min-width: 0;
+        }
+
+        .q6-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            min-height: clamp(19px, 3.4cqh, 25px);
+        }
+
+        .q6-cell {
+            width: 42%;
+            border-bottom: 1px solid #ffffff;
+            text-align: center;
+            font-size: clamp(11px, 1.55cqw, 16px);
+            line-height: 1.25;
+            padding-bottom: 2px;
+            min-height: calc(1.25em + 3px);
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .q6-eq {
+            width: 16%;
+            text-align: center;
+            font-size: clamp(11px, 1.4cqw, 15px);
+            line-height: 1.25;
+            padding-bottom: 2px;
+            flex-shrink: 0;
+        }
+
+        .q6-cell-split {
+            width: 42%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 3px;
+            font-size: clamp(11px, 1.55cqw, 16px);
+            line-height: 1.25;
+            white-space: nowrap;
+        }
+
+        .q6-subcell {
+            flex: 1;
+            border-bottom: 1px solid #ffffff;
+            text-align: center;
+            padding-bottom: 2px;
+            min-height: calc(1.25em + 3px);
+            box-sizing: border-box;
+        }
+
+        .q6-slash {
+            font-size: 0.9em;
+            padding: 0 2px 2px;
+            line-height: 1.25;
+            flex-shrink: 0;
+        }
+
+        .q6-note {
+            font-size: clamp(10px, 1.3cqw, 14px);
+            line-height: 1.3;
+            text-align: right;
+            margin-top: clamp(4px, 0.9cqh, 8px);
+            color: #ccc;
+        }
+
+        .q6-clues {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(5px, 1.1cqh, 8px);
+            align-items: flex-start;
+            margin-top: clamp(6px, 1.2cqh, 10px);
+            padding-left: 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .q6-clue-row {
+            display: flex;
+            align-items: flex-end;
+            gap: clamp(4px, 0.7cqw, 6px);
+            white-space: nowrap;
+        }
+
+        .q6-clue-label {
+            width: clamp(32px, 4.5cqw, 42px);
+            font-size: clamp(11px, 1.5cqw, 16px);
+            line-height: 1.2;
+            text-align: left;
+            flex-shrink: 0;
+        }
+
         .q6-blank-slot {
             display: inline-flex;
             justify-content: center;
             align-items: flex-end;
-            width: 12px;
-            height: 14px;
+            width: clamp(16px, 2.2cqw, 22px);
+            height: clamp(19px, 2.6cqh, 24px);
             border-bottom: 1px solid #fff;
-            padding-bottom: 2px;
+            padding-bottom: 3px;
             box-sizing: border-box;
             vertical-align: middle;
-            margin: 0 2px;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .q6-num-circle {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: clamp(15px, 2cqw, 20px);
+            height: clamp(15px, 2cqw, 20px);
+            border: 1px solid #fff;
+            border-radius: 50%;
+            font-size: clamp(10px, 1.25cqw, 13px);
+            line-height: 1;
+            box-sizing: border-box;
+            font-variant-numeric: tabular-nums;
         }
 
         .problem-body {
@@ -1195,7 +1401,7 @@
         .q3-table th,
         .q3-table td {
             width: 50%;
-            padding: clamp(3px, 0.8cqh, 7px) clamp(8px, 1.6cqw, 16px);
+            padding: clamp(4px, 0.9cqh, 8px) clamp(8px, 1.6cqw, 16px);
             text-align: center;
             white-space: nowrap;
             box-sizing: border-box;
@@ -1209,10 +1415,6 @@
         .q3-table th:first-child,
         .q3-table td:first-child {
             border-right: 1px solid #ffffff;
-        }
-
-        .q3-table tbody tr:not(:last-child) td {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.45);
         }
 
         .q3-wrapper {
@@ -1281,7 +1483,7 @@
 
         <div id="custom-modal" class="hidden">
             <div class="modal-box">
-                <div id="modal-message" class="modal-text">データをリセットしますか？</div>
+                <div id="modal-message" class="modal-text single-line">データをリセットしますか？</div>
                 <div id="modal-confirm-btns" class="modal-buttons">
                     <button class="modal-btn yes" onclick="confirmReset(true)">はい</button>
                     <button class="modal-btn" onclick="confirmReset(false)">いいえ</button>
@@ -1477,7 +1679,7 @@
                 isCustom: true,
                 lines: [
                     "<div style='font-size:1.1rem; margin-bottom:4px;'>？に入る文字を答えなさい。</div>",
-                    `<div style="display:flex; justify-content:center; align-items:center; gap:8px; font-size:1.15rem; width:100%;">
+                    `<div style="display:flex; justify-content:center; align-items:stretch; gap:14px; font-size:1.15rem; line-height:1.2; width:100%;">
                         <div style="display:grid; grid-template-columns:1em 1em 1em 1em 1em; gap:2px; text-align:center; align-items:center;">
                             <div></div><div></div><div>像</div><div></div><div></div>
                             <div></div><div></div><div style="font-size:0.8rem;">↑</div><div></div><div></div>
@@ -1485,7 +1687,7 @@
                             <div></div><div></div><div style="font-size:0.8rem;">↓</div><div></div><div></div>
                             <div></div><div></div><div>臓</div><div></div><div></div>
                         </div>
-                        <div style="border-left:1px dashed rgba(255,255,255,0.5); height:85px;"></div>
+                        <div style="border-left:1px dashed rgba(255,255,255,0.7); align-self:stretch; width:0;"></div>
                         <div style="display:grid; grid-template-columns:1em 1em 1em 1em 1em; gap:2px; text-align:center; align-items:center;">
                             <div></div><div></div><div>引</div><div></div><div></div>
                             <div></div><div></div><div style="font-size:0.8rem;">↓</div><div></div><div></div>
@@ -1600,71 +1802,85 @@
                 info: "★★☆☆☆",
                 isCustom: true,
                 lines: [
-                    "<div style='font-size:0.95rem; margin-bottom:2px; text-align:center;'>①②③④⑤⑥⑦⑧ を答えなさい。</div>",
-                    `<div style="display:flex; flex-direction:column; align-items:center; gap:2px; font-size:0.95rem; margin-top:2px; width:100%;">
-                        <div style="display:flex; width:180px; justify-content:space-between; font-size:0.9rem; font-weight:bold; padding-left:18px; box-sizing:border-box;">
-                            <div style="width:43%; text-align:center;">日本語</div><div style="width:14%;"></div><div style="width:43%; text-align:center;">English</div>
-                        </div>
-                        <div style="display:flex; width:180px; position:relative; align-items:center;">
-                            <svg width="20" height="56" viewBox="0 0 16 46" style="display:block; flex-shrink:0; overflow:visible;">
-                                <path d="M 3 4 L 3 42 L 13 42 L 13 4 Z" fill="none" stroke="white" stroke-width="1" stroke-linejoin="round"/>
-                                <polyline points="1,25 3,21 5,25" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-                                <polyline points="11,21 13,25 15,21" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <div style="display:flex; flex-direction:column; justify-content:space-between; flex:1; height:56px; position:relative;">
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:14px;">
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:0.9rem; line-height:1.2;">Ⅰ</div>
-                                    <div style="width:14%; text-align:center; font-size:0.8rem; line-height:1; display:flex; align-items:flex-end; justify-content:center;">＝</div>
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:0.9rem; line-height:1.2;"> </div>
-                                </div>
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:14px;">
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:0.9rem; line-height:1.2;"> </div>
-                                    <div style="width:14%; text-align:center; font-size:0.8rem; line-height:1; display:flex; align-items:flex-end; justify-content:center;">＝</div>
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:0.9rem; line-height:1.2;">Ⅱ</div>
-                                </div>
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:14px;">
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:0.9rem; line-height:1.2;">Ⅲ</div>
-                                    <div style="width:14%; text-align:center; font-size:0.8rem; line-height:1; display:flex; align-items:flex-end; justify-content:center;">＝</div>
-                                    <div style="width:43%; text-align:center; font-size:0.9rem; display:flex; justify-content:center; align-items:flex-end; gap:3px;">
-                                        <span style="flex:1; border-bottom:1px solid white; padding-bottom:1px;">[A]</span>
-                                        <span style="font-size:0.8rem; padding:0 2px;">/</span>
-                                        <span style="flex:1.2; border-bottom:1px solid white; padding-bottom:1px;">[B]</span>
+                    `<div class="q6-wrapper">
+                        <div class="q6-title">①②③④⑤⑥⑦⑧ を答えなさい。</div>
+                        <div class="q6-board">
+                            <div class="q6-header-row">
+                                <div class="q6-header-cell">日本語</div>
+                                <div class="q6-header-spacer"></div>
+                                <div class="q6-header-cell">English</div>
+                            </div>
+                            <div class="q6-main-area">
+                                <div class="q6-loop-wrap" aria-hidden="true">
+                                    <div class="q6-loop-rect">
+                                        <svg class="q6-loop-arrow up" viewBox="0 0 10 10">
+                                            <polyline points="1,7.5 5,2.5 9,7.5" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <svg class="q6-loop-arrow down" viewBox="0 0 10 10">
+                                            <polyline points="1,2.5 5,7.5 9,2.5" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
                                     </div>
                                 </div>
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:14px;">
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:0.9rem; line-height:1.2;"> </div>
-                                    <div style="width:14%; text-align:center; font-size:0.8rem; line-height:1; display:flex; align-items:flex-end; justify-content:center;">＝</div>
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:0.9rem; line-height:1.2;">Ⅳ</div>
+                                <div class="q6-rows">
+                                    <div class="q6-row">
+                                        <div class="q6-cell">Ⅰ</div>
+                                        <div class="q6-eq">＝</div>
+                                        <div class="q6-cell"> </div>
+                                    </div>
+                                    <div class="q6-row">
+                                        <div class="q6-cell"> </div>
+                                        <div class="q6-eq">＝</div>
+                                        <div class="q6-cell">Ⅱ</div>
+                                    </div>
+                                    <div class="q6-row">
+                                        <div class="q6-cell">Ⅲ</div>
+                                        <div class="q6-eq">＝</div>
+                                        <div class="q6-cell-split">
+                                            <span class="q6-subcell">[A]</span>
+                                            <span class="q6-slash">/</span>
+                                            <span class="q6-subcell">[B]</span>
+                                        </div>
+                                    </div>
+                                    <div class="q6-row">
+                                        <div class="q6-cell"> </div>
+                                        <div class="q6-eq">＝</div>
+                                        <div class="q6-cell">Ⅳ</div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div style="font-size:0.8rem; text-align:right; width:180px; margin-top:3px; color:#ccc;">※[A]は[B]より短い単語</div>
-                        <div style="display:flex; flex-direction:column; gap:2px; font-size:0.95rem; align-items:flex-start; margin-top:2px; padding-left:18px; width:180px; box-sizing:border-box;">
-                            <div style="display:flex; align-items:center; gap:3px;">
-                                <span style="width:18px; font-size:0.9rem;">Ⅰ...</span>
-                                <span class="q6-blank-slot"><span class="circle-char" style="width:12px; height:12px; font-size:0.8rem; line-height:1; margin:0; box-sizing:border-box;">7</span></span>
-                                <span class="q6-blank-slot"><span class="circle-char" style="width:12px; height:12px; font-size:0.8rem; line-height:1; margin:0; box-sizing:border-box;">8</span></span>
-                                <span class="q6-blank-slot"></span><span class="q6-blank-slot"></span>
-                            </div>
-                            <div style="display:flex; align-items:center; gap:3px;">
-                                <span style="width:18px; font-size:0.9rem;">Ⅱ...</span>
-                                <span class="q6-blank-slot"></span>
-                                <span class="q6-blank-slot"><span class="circle-char" style="width:12px; height:12px; font-size:0.8rem; line-height:1; margin:0; box-sizing:border-box;">6</span></span>
-                                <span class="q6-blank-slot"></span><span class="q6-blank-slot"></span><span class="q6-blank-slot"></span>
-                                <span class="q6-blank-slot"><span class="circle-char" style="width:12px; height:12px; font-size:0.8rem; line-height:1; margin:0; box-sizing:border-box;">5</span></span>
-                            </div>
-                            <div style="display:flex; align-items:center; gap:3px;">
-                                <span style="width:18px; font-size:0.9rem;">Ⅲ...</span>
-                                <span class="q6-blank-slot"><span class="circle-char" style="width:12px; height:12px; font-size:0.8rem; line-height:1; margin:0; box-sizing:border-box;">2</span></span>
-                                <span class="q6-blank-slot"><span class="circle-char" style="width:12px; height:12px; font-size:0.8rem; line-height:1; margin:0; box-sizing:border-box;">1</span></span>
-                                <span class="q6-blank-slot"></span>
-                            </div>
-                            <div style="display:flex; align-items:center; gap:3px;">
-                                <span style="width:18px; font-size:0.9rem;">Ⅳ...</span>
-                                <span class="q6-blank-slot"></span><span class="q6-blank-slot"></span><span class="q6-blank-slot"></span>
-                                <span class="q6-blank-slot"><span class="circle-char" style="width:12px; height:12px; font-size:0.8rem; line-height:1; margin:0; box-sizing:border-box;">4</span></span>
-                                <span class="q6-blank-slot"><span class="circle-char" style="width:12px; height:12px; font-size:0.8rem; line-height:1; margin:0; box-sizing:border-box;">3</span></span>
-                                <span class="q6-blank-slot"></span>
+                            <div class="q6-note">※[A]は[B]より短い単語</div>
+                            <div class="q6-clues">
+                                <div class="q6-clue-row">
+                                    <span class="q6-clue-label">Ⅰ...</span>
+                                    <span class="q6-blank-slot"><span class="q6-num-circle">7</span></span>
+                                    <span class="q6-blank-slot"><span class="q6-num-circle">8</span></span>
+                                    <span class="q6-blank-slot"></span>
+                                    <span class="q6-blank-slot"></span>
+                                </div>
+                                <div class="q6-clue-row">
+                                    <span class="q6-clue-label">Ⅱ...</span>
+                                    <span class="q6-blank-slot"></span>
+                                    <span class="q6-blank-slot"><span class="q6-num-circle">6</span></span>
+                                    <span class="q6-blank-slot"></span>
+                                    <span class="q6-blank-slot"></span>
+                                    <span class="q6-blank-slot"></span>
+                                    <span class="q6-blank-slot"><span class="q6-num-circle">5</span></span>
+                                </div>
+                                <div class="q6-clue-row">
+                                    <span class="q6-clue-label">Ⅲ...</span>
+                                    <span class="q6-blank-slot"><span class="q6-num-circle">2</span></span>
+                                    <span class="q6-blank-slot"><span class="q6-num-circle">1</span></span>
+                                    <span class="q6-blank-slot"></span>
+                                </div>
+                                <div class="q6-clue-row">
+                                    <span class="q6-clue-label">Ⅳ...</span>
+                                    <span class="q6-blank-slot"></span>
+                                    <span class="q6-blank-slot"></span>
+                                    <span class="q6-blank-slot"></span>
+                                    <span class="q6-blank-slot"><span class="q6-num-circle">4</span></span>
+                                    <span class="q6-blank-slot"><span class="q6-num-circle">3</span></span>
+                                    <span class="q6-blank-slot"></span>
+                                </div>
                             </div>
                         </div>
                     </div>`
@@ -2033,7 +2249,9 @@
         function startGame() {
             const hasMainData = Object.values(mainClearedStatus).some(Boolean);
             if (hasMainData) {
-                document.getElementById('modal-message').innerText = "データをリセットしますか？";
+                const modalMessage = document.getElementById('modal-message');
+                modalMessage.innerText = "データをリセットしますか？";
+                modalMessage.classList.add('single-line');
                 document.getElementById('modal-confirm-btns').classList.remove('hidden');
                 document.getElementById('modal-alert-btns').classList.add('hidden');
                 document.getElementById('custom-modal').classList.remove('hidden');
@@ -2090,7 +2308,9 @@
         }
 
         function openAboutModal() {
-            document.getElementById('modal-message').innerText = "仮";
+            const modalMessage = document.getElementById('modal-message');
+            modalMessage.innerText = "仮";
+            modalMessage.classList.remove('single-line');
             document.getElementById('modal-confirm-btns').classList.add('hidden');
             document.getElementById('modal-alert-btns').classList.remove('hidden');
             document.getElementById('custom-modal').classList.remove('hidden');

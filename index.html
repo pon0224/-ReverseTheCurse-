@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Reverse The Curse 体験版</title>
 
     <link rel="icon" href="images/moon.png" type="image/png">
@@ -17,27 +17,44 @@
     <meta name="twitter:image" content="https://pon0224.github.io/ReverseTheCursePre/images/moon.png">
 
     <style>
-        body {
+        html, body {
             margin: 0;
             padding: 0;
+            width: 100%;
+            height: 100%;
             background-color: #0b0f19;
+            overflow: hidden;
+            font-family: sans-serif;
+            overscroll-behavior: none;
+        }
+
+        body {
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh; /* height から min-height に変更し、スマホでのスクロール対応を改善 */
-            overflow: hidden;
-            font-family: sans-serif;
-            /* iOS Safari のバウンススクロールを防止 */
-            overscroll-behavior-y: none;
+            min-height: 100vh;
+            min-height: 100dvh;
+            height: 100vh;
+            height: 100dvh;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            box-sizing: border-box;
         }
 
         #game-container {
             position: relative;
-            /* アスペクト比を固定しつつ、画面サイズに応じてリサイズ */
-            width: 100vw;
-            height: 56.25vw; /* 16:9 のアスペクト比 */
-            max-width: 100vh; /* 縦画面の場合は幅を制限 */
-            max-height: 56.25vh; /* 縦画面の場合は高さを制限 */
+            width: min(100vw, 177.7778vh);
+            height: min(56.25vw, 100vh);
+            width: min(
+                calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)),
+                calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9)
+            );
+            height: min(
+                calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right)) * 9 / 16),
+                calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))
+            );
+            aspect-ratio: 16 / 9;
+            container-type: size;
+            container-name: game;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -45,20 +62,13 @@
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
             border-radius: 4px;
             background-color: #000;
-            /* margin: auto を追加して中央配置を保証 */
             margin: auto;
-        }
-
-        /* アスペクト比を維持するためのメディアクエリ (オプションだが推奨) */
-        @media (min-aspect-ratio: 16/9) {
-            #game-container {
-                width: 177.78vh; /* 16/9 * 100 */
-                height: 100vh;
-            }
         }
 
         .bg-wrapper {
             position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             overflow: hidden;
@@ -73,10 +83,6 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            /* 画像のボケを軽減するため、transform: scale() を削除するか値を小さくする */
-            /* transform: scale(1.35); */
-            /* 高解像度画像の場合は以下を追加 */
-            /* image-rendering: -webkit-optimize-contrast; */
         }
 
         .moon-image {
@@ -122,7 +128,7 @@
             justify-content: center;
             align-items: center;
             z-index: 15;
-            padding: 15px;
+            padding: clamp(8px, 3cqh, 36px) clamp(10px, 4cqw, 48px);
             box-sizing: border-box;
             text-align: center;
             opacity: 0;
@@ -137,10 +143,10 @@
 
         .notice-text {
             color: #ffffff;
-            /* rem などの相対単位に変更し、レスポンシブ対応 */
-            font-size: 1.5rem;
-            line-height: 1.7;
-            letter-spacing: 0.3px;
+            font-size: clamp(9px, 2cqw, 30px);
+            line-height: 1.65;
+            letter-spacing: 0.02em;
+            max-width: 94%;
         }
 
         #custom-modal {
@@ -161,33 +167,32 @@
             background: rgba(11, 15, 25, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 6px;
-            padding: 14px 18px;
+            padding: clamp(10px, 3cqh, 24px) clamp(12px, 3cqw, 32px);
             text-align: center;
             color: #fff;
-            width: 75%;
-            max-width: 260px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+            width: min(75%, 380px);
+            box-sizing: border-box;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
         }
 
         .modal-text {
-            /* 相対単位に変更 */
-            font-size: 1.2rem;
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
+            font-size: clamp(10px, 1.9cqw, 24px);
+            margin-bottom: clamp(8px, 2.5cqh, 18px);
+            letter-spacing: 0.03em;
         }
 
         .modal-buttons {
             display: flex;
             justify-content: center;
-            gap: 12px;
+            gap: clamp(8px, 2cqw, 18px);
         }
 
         .modal-btn {
             background-color: rgba(31, 111, 235, 0.8);
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 8px 16px; /* タップ領域を拡大 */
-            font-size: 1rem;
+            padding: clamp(4px, 1.4cqh, 12px) clamp(10px, 2.2cqw, 24px);
+            font-size: clamp(9px, 1.6cqw, 20px);
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
@@ -204,26 +209,26 @@
 
         #story-box {
             position: absolute;
-            bottom: 8%; /* 画面サイズに依存しないように変更 */
+            bottom: 8%;
             width: 88%;
             background: rgba(11, 15, 25, 0.65);
             border: 1px solid rgba(255, 255, 255, 0.25);
             border-radius: 4px;
-            padding: 10px 12px; /* 余白を調整 */
+            padding: clamp(6px, 2cqh, 18px) clamp(8px, 2cqw, 24px);
             color: #ffffff;
-            font-size: 1.1rem; /* 相対単位 */
-            letter-spacing: 0.5px;
+            font-size: clamp(9px, 1.85cqw, 26px);
+            line-height: 1.45;
+            letter-spacing: 0.03em;
             backdrop-filter: blur(4px);
             z-index: 5;
             box-sizing: border-box;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.4s ease;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            /* テキストがはみ出さないように */
             word-break: break-word;
         }
 
@@ -238,12 +243,13 @@
         }
 
         .story-indicator {
-            font-size: 0.9rem; /* 相対単位 */
+            font-size: clamp(8px, 1.4cqw, 20px);
             color: #ffffff;
             animation: bounce-down 0.8s infinite ease-in-out;
-            margin-left: 6px;
+            margin-left: clamp(4px, 1cqw, 10px);
             font-weight: bold;
-            text-shadow: 0 0 4px rgba(0,0,0,0.8);
+            text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+            flex-shrink: 0;
         }
 
         .screen {
@@ -257,12 +263,15 @@
             justify-content: center;
             align-items: center;
             z-index: 2;
+            box-sizing: border-box;
+            overflow: hidden;
         }
 
-        #problem-screen {
-            /* padding の調整 */
-            padding: 10% 0 2% 0;
-            box-sizing: border-box;
+        #select-screen,
+        #problem-screen,
+        #music-screen,
+        #song-detail-screen {
+            padding: clamp(26px, 9.5cqh, 72px) 0 clamp(6px, 2.5cqh, 18px) 0;
         }
 
         .hidden {
@@ -274,36 +283,50 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px; /* 余白を調整 */
-            margin-top: 5%; /* 相対単位 */
+            justify-content: center;
+            gap: clamp(6px, 3cqh, 28px);
+            margin-top: 0;
+            padding: clamp(4px, 1.5cqh, 16px) clamp(6px, 2cqw, 20px);
+            max-width: 96%;
+            max-height: 94%;
+            box-sizing: border-box;
         }
 
         h1 {
             color: #ffffff;
-            font-size: 2.5rem; /* 相対単位 */
-            margin: 0 0 5px 0;
+            font-size: clamp(12px, 4.4cqw, 64px);
+            line-height: 1.15;
+            margin: 0;
             text-shadow: 2px 2px 4px #000;
-            letter-spacing: 2px;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        .title-sub {
+            font-size: 0.56em;
+            color: #ccc;
         }
 
         .menu-buttons {
             display: flex;
             flex-direction: column;
-            gap: 8px; /* 余白を調整 */
-            width: 60%; /* 幅を広げる */
-            max-width: 200px;
+            gap: clamp(4px, 1.7cqh, 14px);
+            width: clamp(100px, 28cqw, 300px);
+            max-width: 90%;
         }
 
         .menu-btn {
             background-color: rgba(35, 134, 54, 0.8);
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 10px 15px; /* タップ領域を拡大 */
-            font-size: 1.1rem; /* 相対単位 */
+            padding: clamp(4px, 1.7cqh, 14px) clamp(8px, 2.2cqw, 24px);
+            font-size: clamp(9px, 1.85cqw, 26px);
+            line-height: 1.2;
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            box-sizing: border-box;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(2px);
             transition: background-color 0.2s, transform 0.1s;
         }
@@ -315,17 +338,18 @@
 
         .extra-btn {
             position: absolute;
-            bottom: 10px;
-            right: 10px;
+            bottom: clamp(5px, 2cqh, 18px);
+            right: clamp(5px, 1.5cqw, 18px);
             background-color: rgba(31, 111, 235, 0.8);
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 8px 12px; /* タップ領域を拡大 */
-            font-size: 1rem; /* 相対単位 */
+            padding: clamp(4px, 1.4cqh, 12px) clamp(8px, 1.8cqw, 20px);
+            font-size: clamp(9px, 1.55cqw, 22px);
+            line-height: 1.2;
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(2px);
             transition: background-color 0.2s, transform 0.1s;
             z-index: 3;
@@ -337,30 +361,33 @@
         }
 
         .select-content {
-            width: 90%;
+            width: 88%;
+            max-height: 96%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px; /* 余白を調整 */
+            gap: clamp(8px, 2.5cqh, 20px);
             background: rgba(11, 15, 25, 0.85);
-            padding: 15px; /* 余白を調整 */
+            padding: clamp(10px, 3cqh, 28px) clamp(10px, 2.5cqw, 28px);
             border-radius: 6px;
             backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffffff;
-            margin-top: 5%; /* 相対単位 */
+            margin-top: 0;
+            box-sizing: border-box;
+            overflow-y: auto;
         }
 
         .select-title {
-            font-size: 1.4rem; /* 相対単位 */
+            font-size: clamp(11px, 2.2cqw, 28px);
             font-weight: bold;
-            margin-bottom: 5px;
+            margin-bottom: clamp(2px, 0.8cqh, 8px);
         }
 
         .problem-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px; /* 余白を調整 */
+            gap: clamp(6px, 1.8cqw, 16px);
             justify-content: center;
         }
 
@@ -368,8 +395,8 @@
             background-color: rgba(31, 111, 235, 0.8);
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 8px 12px; /* タップ領域を拡大 */
-            font-size: 1.1rem; /* 相対単位 */
+            padding: clamp(5px, 1.6cqh, 14px) clamp(8px, 2cqw, 22px);
+            font-size: clamp(9px, 1.75cqw, 22px);
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
@@ -388,13 +415,13 @@
 
         .problem-content {
             width: 88%;
-            max-height: 80%; /* 高さを制限 */
+            max-height: 96%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px; /* 余白を調整 */
+            gap: clamp(3px, 1cqh, 8px);
             background: rgba(11, 15, 25, 0.85);
-            padding: 10px 15px; /* 余白を調整 */
+            padding: clamp(5px, 2cqh, 18px) clamp(8px, 2cqw, 22px);
             border-radius: 6px;
             backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -414,7 +441,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px; /* 余白を調整 */
+            gap: clamp(3px, 1cqh, 8px);
             overflow-y: auto;
             overflow-x: hidden;
             box-sizing: border-box;
@@ -433,9 +460,23 @@
             border-color: rgba(46, 160, 67, 0.5);
         }
 
+        .q2-head-group {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            line-height: 1;
+        }
+
+        .q2-head-suffix {
+            vertical-align: middle;
+        }
+
         .small-char-1, .small-char-2 {
             font-size: 0.75em;
-            vertical-align: baseline;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
         }
 
         .side-nav-btn {
@@ -445,8 +486,8 @@
             background: rgba(11, 15, 25, 0.75);
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 15px 10px; /* タップ領域を拡大 */
-            font-size: 1.5rem; /* 相対単位 */
+            padding: clamp(6px, 2.5cqh, 22px) clamp(4px, 1cqw, 14px);
+            font-size: clamp(12px, 2.4cqw, 34px);
             font-weight: bold;
             cursor: pointer;
             z-index: 5;
@@ -460,13 +501,13 @@
             transform: translateY(-50%) scale(1.05);
         }
 
-        #btn-prev { left: 10px; }
-        #btn-next { right: 10px; }
+        #btn-prev { left: clamp(4px, 1cqw, 14px); }
+        #btn-next { right: clamp(4px, 1cqw, 14px); }
 
         .mode-switch-container {
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: clamp(4px, 1.8cqh, 14px);
+            right: clamp(4px, 1.2cqw, 14px);
             z-index: 10;
         }
 
@@ -475,8 +516,9 @@
             background-color: rgba(110, 118, 129, 0.8);
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 6px 10px; /* タップ領域を拡大 */
-            font-size: 1rem; /* 相対単位 */
+            padding: clamp(3px, 1.1cqh, 9px) clamp(6px, 1.4cqw, 16px);
+            font-size: clamp(9px, 1.55cqw, 20px);
+            line-height: 1.2;
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
@@ -486,8 +528,8 @@
 
         .mode-switch-btn.standalone {
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: clamp(4px, 1.8cqh, 14px);
+            right: clamp(4px, 1.2cqw, 14px);
             z-index: 10;
         }
 
@@ -506,22 +548,22 @@
 
         #song-tooltip {
             position: absolute;
-            top: calc(100% + 8px); /* 距離を離す */
+            top: calc(100% + 8px);
             right: 0;
             background: rgba(20, 25, 38, 0.96);
             border: 1px solid #ffeb3b;
             color: #ffeb3b;
-            font-size: 0.9rem; /* 相対単位 */
-            padding: 6px 10px; /* 余白を調整 */
+            font-size: clamp(8px, 1.3cqw, 16px);
+            padding: clamp(4px, 1cqh, 8px) clamp(6px, 1.2cqw, 12px);
             border-radius: 4px;
             cursor: pointer;
-            line-height: 1.3;
+            line-height: 1.35;
             user-select: none;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
             z-index: 15;
             text-align: left;
             width: max-content;
-            max-width: 220px; /* 幅を広げる */
+            max-width: min(260px, 65cqw);
             white-space: normal;
         }
 
@@ -539,34 +581,47 @@
 
         .music-screen-content {
             width: 88%;
-            height: 85%;
+            height: 96%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             background: rgba(11, 15, 25, 0.85);
-            padding: 15px; /* 余白を調整 */
+            padding: clamp(8px, 2.5cqh, 22px) clamp(10px, 2.5cqw, 24px);
             border-radius: 6px;
             backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffffff;
-            margin-top: 5%; /* 相対単位 */
+            margin-top: 0;
             box-sizing: border-box;
             position: relative;
         }
 
         .music-screen-content.song-detail-box {
             width: 92%;
-            height: 82%;
-            padding: 10px; /* 余白を調整 */
-            margin-top: 8%; /* 相対単位 */
+            height: 96%;
+            padding: clamp(6px, 1.8cqh, 16px) clamp(8px, 1.8cqw, 18px);
+            margin-top: 0;
             justify-content: flex-start;
             overflow: hidden;
         }
 
+        .music-list-title {
+            font-size: clamp(11px, 2.2cqw, 28px);
+            font-weight: bold;
+            margin-bottom: clamp(8px, 3cqh, 24px);
+        }
+
+        .song-list-container {
+            display: flex;
+            gap: clamp(8px, 2cqw, 20px);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
         .song-tile {
-            width: 80px; /* サイズを調整 */
-            height: 80px; /* サイズを調整 */
+            width: clamp(58px, 12cqw, 140px);
+            height: clamp(58px, 12cqw, 140px);
             background: linear-gradient(135deg, rgba(31, 111, 235, 0.8), rgba(46, 160, 67, 0.8));
             border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 6px;
@@ -575,20 +630,23 @@
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
             transition: transform 0.1s, box-shadow 0.2s;
             text-align: center;
-            padding: 5px; /* 余白を調整 */
+            padding: clamp(4px, 0.8cqw, 10px);
+            box-sizing: border-box;
         }
+
         .song-tile:hover {
             transform: scale(1.05);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.8);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.8);
         }
+
         .song-tile-title {
-            font-size: 1rem; /* 相対単位 */
+            font-size: clamp(10px, 1.8cqw, 22px);
             font-weight: bold;
             color: #fff;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
         }
 
         .song-locked {
@@ -597,27 +655,43 @@
             cursor: not-allowed !important;
         }
 
+        .song-detail-title {
+            font-size: clamp(12px, 2.4cqw, 30px);
+            font-weight: bold;
+            margin-bottom: clamp(1px, 0.5cqh, 4px);
+        }
+
+        .song-detail-credits {
+            font-size: clamp(8px, 1.25cqw, 15px);
+            color: #aaa;
+            margin-bottom: clamp(2px, 1cqh, 8px);
+            text-align: center;
+            line-height: 1.25;
+        }
+
         .song-detail-container {
             display: flex;
             width: 100%;
             flex: 1;
             min-height: 0;
-            gap: 10px; /* 余白を調整 */
+            gap: clamp(6px, 1.6cqw, 16px);
             box-sizing: border-box;
-            padding-top: 6px; /* 余白を調整 */
+            padding-top: clamp(2px, 0.8cqh, 8px);
             align-items: stretch;
         }
+
         .song-lyrics-pane {
             flex: 1.4;
             min-width: 0;
             min-height: 0;
             border-right: 1px solid rgba(255, 255, 255, 0.2);
-            padding-right: 8px; /* 余白を調整 */
+            padding-right: clamp(4px, 1.2cqw, 12px);
             display: flex;
             align-items: center;
             justify-content: center;
             box-sizing: border-box;
         }
+
         .youtube-wrapper {
             position: relative;
             width: 100%;
@@ -627,6 +701,7 @@
             overflow: hidden;
             background-color: #000;
         }
+
         .youtube-wrapper iframe {
             position: absolute;
             top: 0;
@@ -640,9 +715,9 @@
             flex: 1;
             min-width: 0;
             min-height: 0;
-            padding: 8px 4px 8px 8px; /* 余白を調整 */
+            padding: clamp(4px, 1.2cqh, 12px) clamp(2px, 0.6cqw, 8px) clamp(4px, 1.2cqh, 12px) clamp(4px, 1cqw, 12px);
             overflow-y: auto;
-            font-size: 1rem; /* 相対単位 */
+            font-size: clamp(9px, 1.45cqw, 18px);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -654,10 +729,29 @@
             border: 1px solid transparent;
         }
 
+        .song-q10-title {
+            font-weight: bold;
+            margin-bottom: clamp(2px, 0.6cqh, 6px);
+            color: #ffeb3b;
+            font-size: clamp(10px, 1.8cqw, 22px);
+        }
+
+        .song-q10-info {
+            font-size: clamp(8px, 1.3cqw, 15px);
+            color: #ccc;
+            margin-bottom: clamp(3px, 1cqh, 8px);
+        }
+
+        .song-q10-question {
+            font-size: clamp(9px, 1.45cqw, 17px);
+            margin-bottom: clamp(4px, 1.2cqh, 10px);
+            line-height: 1.4;
+        }
+
         .song-q10-pane .answer-box {
             width: 100%;
-            max-width: 160px; /* 幅を広げる */
-            gap: 6px; /* 余白を調整 */
+            max-width: min(100%, 240px);
+            gap: clamp(4px, 1cqw, 8px);
         }
 
         .song-q10-pane .answer-input {
@@ -679,28 +773,29 @@
         .link-icon-inline {
             display: inline-flex;
             align-items: center;
-            gap: 4px; /* 余白を調整 */
-            font-size: 0.9rem; /* 相対単位 */
+            gap: 4px;
+            font-size: clamp(8px, 1.3cqw, 16px);
             color: #58a6ff;
             text-decoration: underline;
             cursor: pointer;
-            margin-left: 8px; /* 余白を調整 */
+            margin-left: clamp(4px, 1cqw, 10px);
             vertical-align: middle;
         }
+
         .link-icon-inline:hover {
             color: #79c0ff;
         }
 
         .tabs-container {
             display: flex;
-            gap: 4px; /* 余白を調整 */
+            gap: clamp(2px, 0.6cqw, 6px);
             justify-content: center;
             width: 100%;
             flex-shrink: 0;
-            margin-bottom: 4px; /* 余白を調整 */
+            margin-bottom: clamp(2px, 0.6cqh, 6px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding-top: 4px; /* 余白を調整 */
-            padding-bottom: 5px; /* 余白を調整 */
+            padding-top: clamp(2px, 0.6cqh, 6px);
+            padding-bottom: clamp(2px, 0.8cqh, 6px);
             flex-wrap: wrap;
             z-index: 10;
             position: relative;
@@ -712,8 +807,8 @@
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-bottom: none;
-            padding: 4px 8px; /* 余白を調整 */
-            font-size: 1rem; /* 相対単位 */
+            padding: clamp(2px, 0.7cqh, 6px) clamp(4px, 1cqw, 12px);
+            font-size: clamp(8px, 1.35cqw, 18px);
             font-weight: bold;
             border-radius: 3px 3px 0 0;
             cursor: pointer;
@@ -735,7 +830,7 @@
         .prob-tab.active {
             border-color: #ffeb3b;
             color: #ffeb3b;
-            transform: translateY(-2px); /* 動きを大きく */
+            transform: translateY(-2px);
         }
 
         .problem-header {
@@ -743,29 +838,29 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 1.2rem; /* 相対単位 */
-            padding-bottom: 4px; /* 余白を調整 */
-            margin-bottom: 0px;
+            font-size: clamp(10px, 1.8cqw, 24px);
+            padding-bottom: clamp(2px, 0.8cqh, 6px);
+            margin-bottom: 0;
             position: relative;
         }
 
         #tooltip-container {
             position: absolute;
-            top: calc(100% + 6px); /* 距離を離す */
+            top: calc(100% + 6px);
             right: 0;
             background: rgba(20, 25, 38, 0.95);
             border: 1px solid #ffeb3b;
             color: #ffeb3b;
-            font-size: 1rem; /* 相対単位 */
-            padding: 6px 10px; /* 余白を調整 */
+            font-size: clamp(8px, 1.3cqw, 16px);
+            padding: clamp(4px, 1cqh, 8px) clamp(6px, 1.2cqw, 12px);
             border-radius: 4px;
             cursor: pointer;
-            line-height: 1.3;
+            line-height: 1.35;
             user-select: none;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
             z-index: 10;
             text-align: left;
-            max-width: 260px; /* 幅を広げる */
+            max-width: min(280px, 75cqw);
             white-space: normal;
         }
 
@@ -783,18 +878,18 @@
 
         .q8-tooltip {
             position: absolute;
-            bottom: calc(100% + 8px); /* 距離を離す */
-            right: -15px; /* 位置を調整 */
+            bottom: calc(100% + 8px);
+            right: -15px;
             background: rgba(20, 25, 38, 0.96);
             border: 1px solid #ffeb3b;
             color: #ffeb3b;
-            font-size: 0.9rem; /* 相対単位 */
-            padding: 5px 8px; /* 余白を調整 */
+            font-size: clamp(8px, 1.25cqw, 14px);
+            padding: clamp(4px, 0.8cqh, 6px) clamp(6px, 1cqw, 10px);
             border-radius: 4px;
             cursor: pointer;
             line-height: 1.25;
             user-select: none;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
             z-index: 15;
             text-align: left;
             white-space: nowrap;
@@ -804,7 +899,7 @@
             content: "";
             position: absolute;
             top: 100%;
-            right: 18px; /* 位置を調整 */
+            right: 18px;
             width: 0;
             height: 0;
             border-left: 5px solid transparent;
@@ -822,7 +917,7 @@
             text-decoration: underline;
             text-decoration-style: dashed;
             text-decoration-color: #ffeb3b;
-            text-underline-offset: 4px; /* 下線の距離を広げる */
+            text-underline-offset: 4px;
             cursor: pointer;
             color: #ffeb3b;
         }
@@ -831,14 +926,14 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            width: 1.6em; /* サイズを調整 */
-            height: 1.6em; /* サイズを調整 */
+            width: 1.6em;
+            height: 1.6em;
             border: 1px solid #fff;
-            border-radius: 3px; /* 角丸を少し大きく */
-            font-size: 1em; /* 相対単位 */
+            border-radius: 3px;
+            font-size: 1em;
             line-height: 1;
             vertical-align: middle;
-            margin: 0 3px; /* 余白を調整 */
+            margin: 0 3px;
             font-family: monospace;
         }
 
@@ -846,14 +941,14 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            width: 1.8em; /* サイズを調整 */
-            height: 1.8em; /* サイズを調整 */
+            width: 1.8em;
+            height: 1.8em;
             border: 1px solid #fff;
             border-radius: 50%;
-            font-size: 0.95em; /* 相対単位 */
+            font-size: 0.95em;
             line-height: 1;
             vertical-align: middle;
-            margin: 0 3px; /* 余白を調整 */
+            margin: 0 3px;
             font-family: monospace;
         }
 
@@ -861,46 +956,46 @@
             display: inline-flex;
             justify-content: center;
             align-items: flex-end;
-            width: 12px; /* サイズを調整 */
-            height: 14px; /* サイズを調整 */
+            width: 12px;
+            height: 14px;
             border-bottom: 1px solid #fff;
-            padding-bottom: 2px; /* 余白を調整 */
+            padding-bottom: 2px;
             box-sizing: border-box;
             vertical-align: middle;
-            margin: 0 2px; /* 余白を調整 */
+            margin: 0 2px;
         }
 
         .problem-body {
             display: flex;
             flex-direction: column;
-            gap: 3px; /* 余白を調整 */
+            gap: clamp(2px, 0.8cqh, 6px);
             align-items: center;
-            font-size: 1.2rem; /* 相対単位 */
-            margin-top: 0px;
+            font-size: clamp(11px, 1.8cqw, 22px);
+            margin-top: 0;
             text-align: center;
             width: 100%;
         }
 
         .riddle-row {
-            letter-spacing: 0.5px;
+            letter-spacing: 0.03em;
+            line-height: 1.4;
         }
 
         .dual-answer-box {
             display: flex;
-            gap: 6px; /* 余白を調整 */
+            gap: clamp(4px, 1cqw, 8px);
             align-items: center;
             justify-content: center;
-            margin-top: 4px; /* 余白を調整 */
         }
 
         .dual-input {
-            padding: 4px; /* タップ領域を拡大 */
-            font-size: 1.2rem; /* 相対単位 */
+            padding: clamp(2px, 0.8cqh, 6px);
+            font-size: clamp(10px, 1.65cqw, 20px);
             border-radius: 4px;
             border: 1px solid #ccc;
             outline: none;
-            width: 45px; /* サイズを調整 */
-            height: 30px; /* サイズを調整 */
+            width: clamp(38px, 6cqw, 64px);
+            height: clamp(22px, 5cqh, 40px);
             text-align: center;
             text-align-last: center;
             background: rgba(255, 255, 255, 0.9);
@@ -911,52 +1006,60 @@
 
         .answer-box {
             display: flex;
-            gap: 8px; /* 余白を調整 */
+            gap: clamp(4px, 1.2cqw, 10px);
             width: 100%;
-            max-width: 220px; /* 幅を広げる */
+            max-width: clamp(170px, 32cqw, 360px);
             justify-content: center;
-            margin-top: 4px; /* 余白を調整 */
+            align-items: center;
+            margin-top: clamp(2px, 0.8cqh, 8px);
+            font-size: clamp(10px, 1.6cqw, 20px);
         }
 
         .answer-input {
-            padding: 6px 10px; /* タップ領域を拡大 */
-            font-size: 1.1rem; /* 相対単位 */
+            padding: clamp(3px, 1cqh, 10px) clamp(6px, 1.4cqw, 14px);
+            font-size: clamp(10px, 1.6cqw, 20px);
             border-radius: 4px;
             border: 1px solid #ccc;
             outline: none;
-            width: 120px; /* サイズを調整 */
+            flex: 1;
+            min-width: 0;
+            width: auto;
             background: rgba(255, 255, 255, 0.9);
+            box-sizing: border-box;
         }
 
         .answer-btn {
             background-color: #238636;
             color: white;
             border: none;
-            padding: 6px 12px; /* タップ領域を拡大 */
-            font-size: 1.1rem; /* 相対単位 */
+            padding: clamp(3px, 1cqh, 10px) clamp(8px, 1.6cqw, 18px);
+            font-size: clamp(10px, 1.6cqw, 20px);
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
+            flex-shrink: 0;
+            white-space: nowrap;
         }
 
         .cleared-badge {
-            font-size: 0.9rem; /* 相対単位 */
+            font-size: clamp(8px, 1.3cqw, 16px);
             color: #51cf66;
             font-weight: bold;
-            height: 14px; /* 高さを調整 */
-            margin-top: 4px; /* 余白を調整 */
-            margin-bottom: 4px; /* 余白を調整 */
+            min-height: clamp(10px, 2.2cqh, 20px);
+            margin-top: clamp(1px, 0.5cqh, 4px);
+            margin-bottom: clamp(1px, 0.5cqh, 4px);
         }
 
         .back-btn {
             position: absolute;
-            top: 10px;
-            left: 10px;
+            top: clamp(4px, 1.8cqh, 14px);
+            left: clamp(4px, 1.2cqw, 14px);
             background-color: rgba(110, 118, 129, 0.8);
             color: white;
             border: none;
-            padding: 6px 10px; /* タップ領域を拡大 */
-            font-size: 1.1rem; /* 相対単位 */
+            padding: clamp(3px, 1.1cqh, 9px) clamp(6px, 1.4cqw, 16px);
+            font-size: clamp(9px, 1.55cqw, 20px);
+            line-height: 1.2;
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
@@ -972,28 +1075,31 @@
             justify-content: center;
             align-items: center;
             width: 100%;
-            gap: 20px; /* 余白を調整 */
-            margin-top: 8px; /* 余白を調整 */
-            margin-bottom: 6px; /* 余白を調整 */
+            gap: clamp(8px, 2cqw, 20px);
+            margin-top: clamp(2px, 1cqh, 8px);
+            margin-bottom: clamp(2px, 0.8cqh, 6px);
         }
 
         .q3-left {
             position: relative;
-            width: 120px; /* サイズを調整 */
-            height: 85px; /* サイズを調整 */
-            font-size: 1.1rem; /* 相対単位 */
+            width: 120px;
+            height: 98px;
+            font-size: 16px;
+            line-height: 1.2;
+            flex-shrink: 0;
         }
 
         .q3-right {
             display: flex;
             flex-direction: column;
-            gap: 2px; /* 余白を調整 */
+            gap: 2px;
             border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 5px 8px; /* 余白を調整 */
-            border-radius: 4px; /* 角丸を少し大きく */
-            font-size: 0.85rem; /* 相対単位 */
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: clamp(10px, 1.5cqw, 14px);
             background: rgba(0, 0, 0, 0.3);
             text-align: left;
+            flex-shrink: 0;
         }
 
         @keyframes shake {
@@ -1048,7 +1154,7 @@
 
         <div id="title-screen" class="screen">
             <div class="title-overlay" id="title-overlay-box">
-                <h1>Reverse The Curse <span style="font-size: 0.6em; color: #ccc;">(体験版)</span></h1>
+                <h1>Reverse The Curse <span class="title-sub">(体験版)</span></h1>
                 <div class="menu-buttons">
                     <button class="menu-btn" onclick="startGame()">はじめから</button>
                     <button class="menu-btn" onclick="loadGame()">つづきから</button>
@@ -1074,7 +1180,7 @@
             <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
             <div id="song-screen-unlock" class="mode-switch-container hidden">
                 <button id="mode-switch-btn" class="mode-switch-btn" onclick="event.stopPropagation(); closeSongTooltip(); toggleAppMode()">楽曲画面へ</button>
-                <div id="song-tooltip" class="hidden" onclick="event.stopPropagation(); closeSongTooltip()">思い出した楽曲とその謎を見ることができます。<br><span style="font-size:0.75rem; opacity:0.8;">(タップして閉じる)</span></div>
+                <div id="song-tooltip" class="hidden" onclick="event.stopPropagation(); closeSongTooltip()">思い出した楽曲とその謎を見ることができます。<br><span style="font-size:0.82em; opacity:0.8;">(タップして閉じる)</span></div>
             </div>
 
             <button id="btn-prev" class="side-nav-btn" onclick="goPrev()">◁</button>
@@ -1116,7 +1222,7 @@
                                 <option value="C">C</option>
                                 <option value="D">D</option>
                             </select>
-                            <span style="color:white; font-size: 1.1rem;"> と </span>
+                            <span style="color:white; font-size: 1em;"> と </span>
                             <select id="user-answer-2" class="dual-input">
                                 <option value="" selected disabled></option>
                                 <option value="A">A</option>
@@ -1138,8 +1244,8 @@
             <button id="mode-switch-btn-2" class="mode-switch-btn standalone hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
 
             <div class="music-screen-content">
-                <div style="font-size: 1.2rem; font-weight: bold; margin-bottom: 20px;">楽曲一覧</div>
-                <div id="song-list-container" style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;"></div>
+                <div class="music-list-title">楽曲一覧</div>
+                <div id="song-list-container" class="song-list-container"></div>
             </div>
         </div>
 
@@ -1148,8 +1254,8 @@
             <button id="mode-switch-btn-3" class="mode-switch-btn standalone hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
 
             <div class="music-screen-content song-detail-box">
-                <div style="font-size: 1.4rem; font-weight: bold; margin-bottom: 2px;">逆転劇</div>
-                <div style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px; text-align: center; line-height: 1.25;">
+                <div class="song-detail-title">逆転劇</div>
+                <div class="song-detail-credits">
                     作詞・作曲：ユリイ・カノン ／ 編曲：ユリイ・カノン, 廣澤優也
                 </div>
                 <div class="song-detail-container">
@@ -1159,11 +1265,11 @@
                         </div>
                     </div>
                     <div class="song-q10-pane" id="q10-pane-content">
-                        <div style="font-weight: bold; margin-bottom: 4px; color: #ffeb3b;">問10</div>
-                        <div style="font-size: 0.85rem; color: #ccc; margin-bottom: 6px;">★☆☆☆☆ / 検索推奨</div>
-                        <div style="font-size: 0.95rem; margin-bottom: 8px; line-height: 1.4;">「問9の答え」の類義語を歌詞から探し、答えなさい。</div>
+                        <div class="song-q10-title">問10</div>
+                        <div class="song-q10-info">★☆☆☆☆ / 検索推奨</div>
+                        <div class="song-q10-question">「問9の答え」の類義語を歌詞から探し、答えなさい。</div>
 
-                        <div class="answer-box" style="margin-top: 4px;">
+                        <div class="answer-box">
                             <input type="text" id="q10-answer" class="answer-input" placeholder="漢字で入力">
                             <button class="answer-btn" onclick="checkQ10Answer()">解答</button>
                         </div>
@@ -1175,16 +1281,6 @@
     </div>
 
     <script>
-        // リサイズ関数を簡素化 (CSSでアスペクト比を制御するため)
-        // もし JavaScript 側での細かな制御が必要なら、元の resizeGameContainer のロジックを調整して戻してください。
-        /*
-        function resizeGameContainer() {
-            // CSS の vw/vh に任せるため、この処理は不要に。
-        }
-        window.addEventListener('DOMContentLoaded', resizeGameContainer);
-        window.addEventListener('resize', resizeGameContainer);
-        */
-
         function clearAllShakes() {
             document.querySelectorAll('.shake').forEach(el => {
                 el.classList.remove('shake');
@@ -1462,7 +1558,7 @@
                                 <span style="position:relative; display:inline-flex; align-items:center;">
                                     <span id="q8-box-a" style="margin-right:4px; font-size:1.25rem; font-weight:bold;" onclick="closeQ8Tooltip()">[A]</span>
                                     <div id="q8-tooltip-container" class="q8-tooltip hidden" onclick="closeQ8Tooltip()">
-                                        ※以前の問題の情報が必要になる時があります。<br><span style="font-size:0.75rem; opacity:0.8;">(タップして閉じる)</span>
+                                        ※以前の問題の情報が必要になる時があります。<br><span style="font-size:0.85em; opacity:0.8;">(タップして閉じる)</span>
                                     </div>
                                 </span>の過去形
                             </span>
@@ -1482,7 +1578,7 @@
                     `<div style='font-size:1.3rem; text-align:center; line-height:1.7; letter-spacing:1px;'>
                         { <span class="box-char">12</span> + _im + _rgue - <span class="box-char">1</span> }
                     </div>`,
-                    `<div style='font-size:0.95rem; text-align:center; margin-top:6px; opacity:0.8;'>(※_にはどちらも<span style="position:relative; display:inline-flex; align-items:center;"><span id="q9-box-sheep" onclick="closeQ9Tooltip()">「ひつじ」</span><div id="q9-tooltip-container" class="q8-tooltip hidden" onclick="closeQ9Tooltip()">どこかで見たような…<br><span style="font-size:0.75rem; opacity:0.8;">(タップして閉じる)</span></div></span>が入る)</div>`
+                    `<div style='font-size:0.95rem; text-align:center; margin-top:6px; opacity:0.8;'>(※_にはどちらも<span style="position:relative; display:inline-flex; align-items:center;"><span id="q9-box-sheep" onclick="closeQ9Tooltip()">「ひつじ」</span><div id="q9-tooltip-container" class="q8-tooltip hidden" onclick="closeQ9Tooltip()">どこかで見たような…<br><span style="font-size:0.85em; opacity:0.8;">(タップして閉じる)</span></div></span>が入る)</div>`
                 ],
                 answers: ["QUAGMIRE", "quagmire", "Quagmire"],
                 placeholder: "英字で入力",
@@ -1503,7 +1599,7 @@
                 title: "先行問題 問2",
                 info: "★★★☆☆",
                 lines: [
-                    '<span class="small-char-1">⑦</span><span class="small-char-2">①</span>⑦ を答えなさい。',
+                    '<span class="q2-head-group"><span class="small-char-1">⑦</span><span class="small-char-2">①</span><span>⑦</span></span><span class="q2-head-suffix"> を答えなさい。</span>',
                     "③は②をけし、④は②でもえる。",
                     "⑥に④をうえて、③をやるとそだつ。"
                 ],
@@ -1519,8 +1615,8 @@
                     "? に入る単語を答えなさい。",
                     `
                     <div class="q3-wrapper">
-                        <div class="q3-left" style="left: -15px;">
-                            <div style="position: absolute; top: 40px; left: -8px; font-size: 1.3rem; font-weight: bold;">?</div>
+                        <div class="q3-left">
+                            <div style="position: absolute; top: 40px; left: -8px; font-size: 1.3em; font-weight: bold;">?</div>
                             <svg style="position: absolute; top: 0; left: 0; width: 50px; height: 100px; overflow: visible;">
                                 <path d="M 40 85 L 6 85 L 6 6 L 28 6" fill="none" stroke="white" stroke-width="1.2"/>
                                 <polygon points="25,3 31,6 25,9" fill="white"/>
@@ -1536,17 +1632,29 @@
                                 <line x1="4" y1="0" x2="4" y2="12" stroke="white" stroke-width="1.2"/>
                             </svg>
                             <div style="position: absolute; top: 78px; left: 45px;">②</div>
-                            <div style="position: absolute; top: 30px; left: 68px; font-size: 1.2rem; transform: rotate(-20deg);">↔</div>
-                            <div style="position: absolute; top: 48px; left: 65px; font-size: 0.95rem; letter-spacing: -0.5px; transform: rotate(15deg);">--×--</div>
-                            <div style="position: absolute; top: 80px; left: 65px; font-size: 0.95rem; letter-spacing: -0.5px;">--×--</div>
+                            <div style="position: absolute; top: 30px; left: 68px; font-size: 1.2em; transform: rotate(-20deg);">↔</div>
+                            <svg style="position: absolute; top: 47.6px; left: 64.5px; width: 20px; height: 14px; overflow: visible;" viewBox="0 0 20 14" aria-hidden="true">
+                                <line x1="0.5" y1="4.7" x2="7.0" y2="6.3" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                                <line x1="13.0" y1="7.7" x2="19.5" y2="9.3" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                                <line x1="7.6" y1="4.6" x2="12.4" y2="9.4" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+                                <line x1="12.4" y1="4.6" x2="7.6" y2="9.4" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+                            </svg>
+                            <svg style="position: absolute; top: 80.6px; left: 64.5px; width: 20px; height: 14px; overflow: visible;" viewBox="0 0 20 14" aria-hidden="true">
+                                <line x1="0.5" y1="7" x2="7.0" y2="7" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                                <line x1="13.0" y1="7" x2="19.5" y2="7" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                                <line x1="7.6" y1="4.6" x2="12.4" y2="9.4" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+                                <line x1="12.4" y1="4.6" x2="7.6" y2="9.4" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+                            </svg>
                             <div style="position: absolute; top: 18px; left: 88px;">③</div>
                             <div style="position: absolute; top: 50px; left: 88px;">④</div>
                             <div style="position: absolute; top: 78px; left: 88px;">⑤</div>
                         </div>
-                        <div class="q3-right" style="position: relative; left: -5px;">
+                        <div class="q3-right">
                             <div style="line-height: 1.25;">⑤には③が含まれ、<br>②には①が含まれる。</div>
                             <div style="display: flex; flex-direction: column; gap: 2px; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 4px; margin-top: 4px;">
-                                <div>＝ 同じ</div><div>↔ 反対</div><div>--×-- 相容れない</div>
+                                <div>＝ 同じ</div>
+                                <div>↔ 反対</div>
+                                <div style="display: flex; align-items: center; gap: 4px;"><svg width="20" height="10" viewBox="0 0 20 10" style="flex-shrink: 0;" aria-hidden="true"><line x1="0.5" y1="5" x2="7.0" y2="5" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/><line x1="13.0" y1="5" x2="19.5" y2="5" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/><line x1="7.8" y1="2.8" x2="12.2" y2="7.2" stroke="white" stroke-width="1.2" stroke-linecap="round"/><line x1="12.2" y1="2.8" x2="7.8" y2="7.2" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg><span>相容れない</span></div>
                             </div>
                         </div>
                     </div>
@@ -1655,7 +1763,7 @@
             if (isUnlocked) {
                 container.innerHTML = `<div class="song-tile" onclick="openSongDetail()"><div class="song-tile-title">逆転劇</div></div>`;
             } else {
-                container.innerHTML = `<div class="song-tile song-locked"><div class="song-tile-title" style="color: #aaa;">？？？</div><div style="font-size: 0.85rem; color: #888; margin-top: 4px;">(問9クリアで解放)</div></div>`;
+                container.innerHTML = `<div class="song-tile song-locked"><div class="song-tile-title" style="color: #aaa;">？？？</div><div style="font-size: 0.78em; color: #888; margin-top: 4px;">(問9クリアで解放)</div></div>`;
             }
         }
 
@@ -2094,12 +2202,12 @@
             document.getElementById('prob-text-container').innerHTML = html;
 
             if (num === 1 && !tooltipsShown[1]) {
-                tooltipText.innerHTML = "※これは問題の難易度です。<br><span style='font-size:0.75rem; opacity:0.8;'>(タップして閉じる)</span>";
+                tooltipText.innerHTML = "※これは問題の難易度です。<br><span style='font-size:0.82em; opacity:0.8;'>(タップして閉じる)</span>";
                 tooltipContainer.classList.remove('hidden');
                 probInfo.classList.add('underline-dashed');
                 tooltipContainer.dataset.targetNum = 1;
             } else if (num === 3 && !tooltipsShown[3]) {
-                tooltipText.innerHTML = "※この問題は専門的な知識が必要なため、<br>検索をしてみても良いでしょう。<br><span style='font-size:0.75rem; opacity:0.8;'>(タップして閉じる)</span>";
+                tooltipText.innerHTML = "※この問題は専門的な知識が必要なため、<br>検索をしてみても良いでしょう。<br><span style='font-size:0.82em; opacity:0.8;'>(タップして閉じる)</span>";
                 tooltipContainer.classList.remove('hidden');
                 probInfo.classList.add('underline-dashed');
                 tooltipContainer.dataset.targetNum = 3;

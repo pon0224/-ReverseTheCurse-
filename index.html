@@ -271,6 +271,10 @@
             overflow: hidden;
         }
 
+        #title-screen {
+            --corner-btn-height: clamp(24px, 6.2cqh, 48px);
+        }
+
         #select-screen,
         #problem-screen,
         #music-screen,
@@ -301,9 +305,12 @@
             font-size: clamp(12px, 4.4cqw, 64px);
             line-height: 1.15;
             margin: 0;
-            text-shadow: 2px 2px 4px #000;
+            padding-left: 0.04em;
+            text-align: center;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
             letter-spacing: 0.04em;
             white-space: nowrap;
+            box-sizing: border-box;
         }
 
         .menu-buttons {
@@ -340,7 +347,7 @@
             bottom: clamp(12px, 5cqh, 34px);
             left: clamp(5px, 1.5cqw, 18px);
             display: flex;
-            align-items: stretch;
+            align-items: center;
             gap: clamp(5px, 1cqw, 10px);
             z-index: 3;
         }
@@ -348,17 +355,19 @@
         .creator-btn {
             display: inline-flex;
             align-items: center;
-            gap: clamp(4px, 0.9cqw, 10px);
+            height: var(--corner-btn-height);
+            gap: clamp(4px, 0.8cqw, 10px);
             background-color: rgba(11, 15, 25, 0.8);
             color: #ffffff;
             text-decoration: none;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: clamp(3px, 1cqh, 7px) clamp(7px, 1.3cqw, 14px) clamp(3px, 1cqh, 7px) clamp(4px, 0.8cqw, 8px);
+            padding: 0 clamp(7px, 1.3cqw, 14px) 0 clamp(4px, 0.7cqw, 8px);
             border-radius: 6px;
             cursor: pointer;
             box-sizing: border-box;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(2px);
+            font-family: inherit;
             transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
         }
 
@@ -369,12 +378,13 @@
         }
 
         .creator-icon {
-            width: clamp(20px, 3.6cqw, 36px);
-            height: clamp(20px, 3.6cqw, 36px);
+            width: calc(var(--corner-btn-height) - 8px);
+            height: calc(var(--corner-btn-height) - 8px);
             border-radius: 50%;
             object-fit: cover;
             object-position: center;
             border: 1px solid rgba(255, 255, 255, 0.45);
+            box-sizing: border-box;
             flex-shrink: 0;
         }
 
@@ -382,19 +392,20 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            line-height: 1.15;
+            justify-content: center;
+            line-height: 1.08;
             text-align: left;
         }
 
         .creator-btn-label {
-            font-size: clamp(8px, 1.25cqw, 16px);
+            font-size: clamp(7.5px, 1.25cqw, 16px);
             font-weight: bold;
             color: #ffffff;
             white-space: nowrap;
         }
 
         .creator-btn-sub {
-            font-size: clamp(7px, 0.95cqw, 12px);
+            font-size: clamp(6.5px, 0.95cqw, 12px);
             color: rgba(255, 255, 255, 0.78);
             white-space: nowrap;
         }
@@ -403,16 +414,19 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            height: var(--corner-btn-height);
             background-color: rgba(11, 15, 25, 0.8);
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: clamp(3px, 1cqh, 7px) clamp(8px, 1.5cqw, 16px);
+            padding: 0 clamp(8px, 1.5cqw, 16px);
             font-size: clamp(8px, 1.3cqw, 17px);
-            line-height: 1.2;
+            line-height: 1;
             font-weight: bold;
             border-radius: 6px;
             cursor: pointer;
             box-sizing: border-box;
+            margin: 0;
+            font-family: inherit;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(2px);
             transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
@@ -429,18 +443,26 @@
             position: absolute;
             bottom: clamp(12px, 5cqh, 34px);
             right: clamp(5px, 1.5cqw, 18px);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: var(--corner-btn-height);
             background-color: rgba(31, 111, 235, 0.8);
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: clamp(4px, 1.4cqh, 12px) clamp(8px, 1.8cqw, 20px);
+            padding: 0 clamp(8px, 1.8cqw, 20px);
             font-size: clamp(9px, 1.55cqw, 22px);
-            line-height: 1.2;
+            line-height: 1;
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
+            box-sizing: border-box;
+            margin: 0;
+            font-family: inherit;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(2px);
             transition: background-color 0.2s, transform 0.1s;
+            white-space: nowrap;
             z-index: 3;
         }
 
@@ -512,10 +534,11 @@
             background: rgba(11, 15, 25, 0.85);
             padding: clamp(5px, 2cqh, 18px) clamp(8px, 2cqw, 22px);
             border-radius: 6px;
+            -webkit-backdrop-filter: blur(4px);
             backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffffff;
-            transition: background-color 0.5s;
+            transition: background-color 0.5s, border-color 0.5s;
             margin-top: 0;
             box-sizing: border-box;
             overflow: hidden;
@@ -545,7 +568,7 @@
         }
 
         .problem-content.cleared-effect {
-            background: rgba(5, 7, 12, 0.95);
+            background: rgba(11, 15, 25, 0.85);
             border-color: rgba(46, 160, 67, 0.5);
         }
 
@@ -678,6 +701,7 @@
             background: rgba(11, 15, 25, 0.85);
             padding: clamp(8px, 2.5cqh, 22px) clamp(10px, 2.5cqw, 24px);
             border-radius: 6px;
+            -webkit-backdrop-filter: blur(4px);
             backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffffff;
@@ -813,7 +837,7 @@
             align-items: center;
             text-align: center;
             box-sizing: border-box;
-            transition: background-color 0.5s;
+            transition: background-color 0.5s, border-color 0.5s;
             border-radius: 4px;
             border: 1px solid transparent;
         }
@@ -855,7 +879,7 @@
         }
 
         .song-q10-pane.cleared-effect {
-            background: rgba(5, 7, 12, 0.95);
+            background: transparent;
             border-color: rgba(46, 160, 67, 0.5);
         }
 
@@ -1159,6 +1183,38 @@
             background-color: rgba(139, 148, 158, 0.9);
         }
 
+        .q3-table {
+            border-collapse: collapse;
+            table-layout: fixed;
+            width: min(100%, clamp(210px, 38cqw, 340px));
+            margin: clamp(2px, 0.6cqh, 6px) auto 0;
+            font-size: clamp(12px, 1.75cqw, 20px);
+            line-height: 1.3;
+        }
+
+        .q3-table th,
+        .q3-table td {
+            width: 50%;
+            padding: clamp(3px, 0.8cqh, 7px) clamp(8px, 1.6cqw, 16px);
+            text-align: center;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+
+        .q3-table th {
+            font-weight: normal;
+            border-bottom: 1px solid #ffffff;
+        }
+
+        .q3-table th:first-child,
+        .q3-table td:first-child {
+            border-right: 1px solid #ffffff;
+        }
+
+        .q3-table tbody tr:not(:last-child) td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
         .q3-wrapper {
             display: flex;
             justify-content: center;
@@ -1449,24 +1505,28 @@
                 isCustom: true,
                 lines: [
                     "<div style='font-size:1.05rem; margin-bottom:4px; line-height:1.3;'>「ジョンソン」が「なし」に入るとき、<br>「ある」に共通するものを答えなさい。</div>",
-                    `<div style="width: 140px; margin: 0 auto; font-size: 1.15rem;">
-                       <div style="display: flex; border-bottom: 1px solid white; padding-bottom: 4px; margin-bottom: 4px;">
-                           <div style="flex: 1; text-align: center; border-right: 1px solid white;">ある</div>
-                           <div style="flex: 1; text-align: center;">なし</div>
-                       </div>
-                       <div style="display: flex;">
-                           <div style="flex: 1; text-align: center; border-right: 1px solid white; display:flex; flex-direction:column; gap:3px;">
-                               <div>カフェオレ</div>
-                               <div>月見</div>
-                               <div>大木</div>
-                           </div>
-                           <div style="flex: 1; text-align: center; display:flex; flex-direction:column; gap:3px;">
-                               <div>塩パン</div>
-                               <div>斜陽</div>
-                               <div>小枝</div>
-                           </div>
-                       </div>
-                    </div>`
+                    `<table class="q3-table">
+                        <thead>
+                            <tr>
+                                <th>ある</th>
+                                <th>なし</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>カフェオレ</td>
+                                <td>塩パン</td>
+                            </tr>
+                            <tr>
+                                <td>月見</td>
+                                <td>斜陽</td>
+                            </tr>
+                            <tr>
+                                <td>大木</td>
+                                <td>小枝</td>
+                            </tr>
+                        </tbody>
+                    </table>`
                 ],
                 answers: ["人称代名詞", "代名詞", "人称", "人代名詞"],
                 placeholder: "漢字で入力",

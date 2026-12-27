@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Reverse The Curse 体験版</title>
+    <title>Reverse The Curse</title>
 
     <link rel="icon" href="images/moon.png" type="image/png">
     <link rel="apple-touch-icon" href="images/moon.png">
 
-    <meta property="og:title" content="Reverse The Curse 体験版">
+    <meta property="og:title" content="Reverse The Curse">
     <meta property="og:description" content="Web謎解きゲーム">
-    <meta property="og:image" content="https://pon0224.github.io/ReverseTheCursePre/images/moon.png">
-    <meta property="og:url" content="https://pon0224.github.io/ReverseTheCursePre/">
+    <meta property="og:image" content="https://pon0224.github.io/ReverseTheCurse/images/moon.png">
+    <meta property="og:url" content="https://pon0224.github.io/ReverseTheCurse/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:image" content="https://pon0224.github.io/ReverseTheCursePre/images/moon.png">
+    <meta name="twitter:image" content="https://pon0224.github.io/ReverseTheCurse/images/moon.png">
 
     <style>
         html, body {
@@ -171,6 +171,8 @@
             text-align: center;
             color: #fff;
             width: min(75%, 380px);
+            max-height: 85%;
+            overflow-y: auto;
             box-sizing: border-box;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
         }
@@ -179,6 +181,8 @@
             font-size: clamp(10px, 1.9cqw, 24px);
             margin-bottom: clamp(8px, 2.5cqh, 18px);
             letter-spacing: 0.03em;
+            line-height: 1.6;
+            white-space: pre-wrap;
         }
 
         .modal-buttons {
@@ -271,7 +275,7 @@
         #problem-screen,
         #music-screen,
         #song-detail-screen {
-            padding: clamp(26px, 9.5cqh, 72px) 0 clamp(6px, 2.5cqh, 18px) 0;
+            padding: clamp(38px, 12.5cqh, 92px) 0 clamp(6px, 2.5cqh, 18px) 0;
         }
 
         .hidden {
@@ -300,11 +304,6 @@
             text-shadow: 2px 2px 4px #000;
             letter-spacing: 0.04em;
             white-space: nowrap;
-        }
-
-        .title-sub {
-            font-size: 0.56em;
-            color: #ccc;
         }
 
         .menu-buttons {
@@ -336,9 +335,99 @@
             transform: scale(1.03);
         }
 
+        .bottom-left-actions {
+            position: absolute;
+            bottom: clamp(12px, 5cqh, 34px);
+            left: clamp(5px, 1.5cqw, 18px);
+            display: flex;
+            align-items: stretch;
+            gap: clamp(5px, 1cqw, 10px);
+            z-index: 3;
+        }
+
+        .creator-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: clamp(4px, 0.9cqw, 10px);
+            background-color: rgba(11, 15, 25, 0.8);
+            color: #ffffff;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: clamp(3px, 1cqh, 7px) clamp(7px, 1.3cqw, 14px) clamp(3px, 1cqh, 7px) clamp(4px, 0.8cqw, 8px);
+            border-radius: 6px;
+            cursor: pointer;
+            box-sizing: border-box;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+            transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
+        }
+
+        .creator-btn:hover {
+            background-color: rgba(25, 34, 56, 0.95);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.03);
+        }
+
+        .creator-icon {
+            width: clamp(20px, 3.6cqw, 36px);
+            height: clamp(20px, 3.6cqw, 36px);
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            flex-shrink: 0;
+        }
+
+        .creator-btn-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.15;
+            text-align: left;
+        }
+
+        .creator-btn-label {
+            font-size: clamp(8px, 1.25cqw, 16px);
+            font-weight: bold;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+
+        .creator-btn-sub {
+            font-size: clamp(7px, 0.95cqw, 12px);
+            color: rgba(255, 255, 255, 0.78);
+            white-space: nowrap;
+        }
+
+        .about-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(11, 15, 25, 0.8);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: clamp(3px, 1cqh, 7px) clamp(8px, 1.5cqw, 16px);
+            font-size: clamp(8px, 1.3cqw, 17px);
+            line-height: 1.2;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            box-sizing: border-box;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+            transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        .about-btn:hover {
+            background-color: rgba(25, 34, 56, 0.95);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.03);
+        }
+
         .extra-btn {
             position: absolute;
-            bottom: clamp(5px, 2cqh, 18px);
+            bottom: clamp(12px, 5cqh, 34px);
             right: clamp(5px, 1.5cqw, 18px);
             background-color: rgba(31, 111, 235, 0.8);
             color: white;
@@ -1052,7 +1141,7 @@
 
         .back-btn {
             position: absolute;
-            top: clamp(4px, 1.8cqh, 14px);
+            top: clamp(12px, 5cqh, 34px);
             left: clamp(4px, 1.2cqw, 14px);
             background-color: rgba(110, 118, 129, 0.8);
             color: white;
@@ -1154,12 +1243,22 @@
 
         <div id="title-screen" class="screen">
             <div class="title-overlay" id="title-overlay-box">
-                <h1>Reverse The Curse <span class="title-sub">(体験版)</span></h1>
+                <h1>Reverse The Curse</h1>
                 <div class="menu-buttons">
                     <button class="menu-btn" onclick="startGame()">はじめから</button>
                     <button class="menu-btn" onclick="loadGame()">つづきから</button>
                     <button class="menu-btn" onclick="postX()">Xにポスト</button>
                 </div>
+            </div>
+            <div class="bottom-left-actions">
+                <a href="https://x.com/pon0224_" target="_blank" rel="noopener noreferrer" class="creator-btn" aria-label="作者のX（ヒント・感想）">
+                    <img src="images/icon.png" alt="作者アイコン" class="creator-icon">
+                    <span class="creator-btn-text">
+                        <span class="creator-btn-label">作者のX</span>
+                        <span class="creator-btn-sub">ヒント・感想</span>
+                    </span>
+                </a>
+                <button type="button" class="about-btn" onclick="openAboutModal()">この作品について</button>
             </div>
             <button class="extra-btn" onclick="openProblemSelect()">先行問題</button>
         </div>
@@ -1930,6 +2029,13 @@
             document.getElementById('custom-modal').classList.add('hidden');
         }
 
+        function openAboutModal() {
+            document.getElementById('modal-message').innerText = "仮";
+            document.getElementById('modal-confirm-btns').classList.add('hidden');
+            document.getElementById('modal-alert-btns').classList.remove('hidden');
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
         function handleGlobalClick(event) {
             if ((storyStep >= 1 && storyStep <= 3) || (storyStep >= 10 && storyStep <= 11) || storyStep === 20 || (storyStep >= 30 && storyStep <= 31)) {
                 if (event.target.closest('button') || event.target.closest('input') || event.target.closest('select') || event.target.closest('#custom-modal') || event.target.closest('#song-tooltip')) {
@@ -2002,14 +2108,12 @@
         }
 
         function postX() {
-            const titleBox = document.getElementById('title-overlay-box');
-            titleBox.classList.remove('shake');
-            void titleBox.offsetWidth;
-            titleBox.classList.add('shake');
-            document.getElementById('modal-message').innerText = "体験版では使用できません";
-            document.getElementById('modal-confirm-btns').classList.add('hidden');
-            document.getElementById('modal-alert-btns').classList.remove('hidden');
-            document.getElementById('custom-modal').classList.remove('hidden');
+            const mainClearedCount = Object.values(mainClearedStatus).filter(Boolean).length;
+            const previewClearedCount = Object.values(previewClearedStatus).filter(Boolean).length;
+            const totalCleared = mainClearedCount + previewClearedCount;
+            const tweetText = `${totalCleared}/50問解いた！ #web謎 #ReverseTheCurse完全版`;
+            const url = `https://x.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
 
         function openProblemSelect() {

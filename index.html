@@ -899,6 +899,15 @@
             vertical-align: middle;
         }
 
+        .link-icon-inline.no-underline {
+            text-decoration: none;
+            gap: 0;
+        }
+
+        .link-text-underline {
+            text-decoration: underline;
+        }
+
         .link-icon-inline:hover {
             color: #79c0ff;
         }
@@ -1179,9 +1188,10 @@
             pointer-events: none;
         }
 
+        /* 暫定調整: Option 2 画像確認前に右矢印の上側のみ少し短縮 */
         .q6-loop-right-shaft {
             position: absolute;
-            top: 1px;
+            top: 10px;
             bottom: 6px;
             left: 18.5px;
             width: 1px;
@@ -1592,7 +1602,7 @@
                         <div style="display: flex; align-items: center; gap: 6px;">
                             <span id="prob-title">問1</span>
                             <span id="q4-5-link-area" class="hidden">
-                                <span class="link-icon-inline" onclick="goToProblemFromLink(event, 9)">→問9</span>
+                                <span class="link-icon-inline no-underline" onclick="goToProblemFromLink(event, 9)"><span>→</span><span class="link-text-underline">問9</span></span>
                             </span>
                             <span id="q9-link-area" class="hidden">
                                 <span class="link-icon-inline" onclick="openSongDetailFromLink(event)">
@@ -1661,9 +1671,7 @@
                 </div>
                 <div class="song-detail-container">
                     <div class="song-lyrics-pane" id="song-lyrics-text">
-                        <div class="youtube-wrapper">
-                            <iframe src="https://www.youtube.com/embed/I4hKvP2jS1g?si=cYwk77wAoVl01gV8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
+                        <div class="youtube-wrapper" id="youtube-wrapper"></div>
                     </div>
                     <div class="song-q10-pane" id="q10-pane-content">
                         <div class="song-q10-title">問10</div>
@@ -1682,6 +1690,44 @@
     </div>
 
     <script>
+        const YOUTUBE_EMBED_SRC = "https://www.youtube.com/embed/I4hKvP2jS1g?si=cYwk77wAoVl01gV8&enablejsapi=1";
+
+        function startYouTubeVideo() {
+            const wrapper = document.getElementById('youtube-wrapper');
+            if (!wrapper || wrapper.querySelector('iframe')) return;
+            const iframe = document.createElement('iframe');
+            iframe.id = 'youtube-player';
+            iframe.src = YOUTUBE_EMBED_SRC;
+            iframe.title = 'YouTube video player';
+            iframe.setAttribute('frameborder', '0');
+            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            iframe.setAttribute('allowfullscreen', '');
+            wrapper.appendChild(iframe);
+        }
+
+        function stopYouTubeVideo() {
+            const wrapper = document.getElementById('youtube-wrapper');
+            if (!wrapper) return;
+            const iframe = wrapper.querySelector('iframe');
+            if (!iframe) return;
+            try {
+                if (iframe.contentWindow) {
+                    iframe.contentWindow.postMessage(
+                        JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
+                        'https://www.youtube.com'
+                    );
+                    iframe.contentWindow.postMessage(
+                        JSON.stringify({ event: 'command', func: 'stopVideo', args: [] }),
+                        'https://www.youtube.com'
+                    );
+                }
+            } catch (e) {
+                // cross-origin 等で postMessage が失敗しても次の remove() で確実に停止する
+            }
+            iframe.remove();
+        }
+
         function clearAllShakes() {
             document.querySelectorAll('.shake').forEach(el => {
                 el.classList.remove('shake');
@@ -2191,6 +2237,7 @@
 
         function toggleAppMode() {
             if (!mainClearedStatus[9]) return;
+            stopYouTubeVideo();
             clearAllShakes();
             if (appMode === 'riddle') {
                 appMode = 'music';
@@ -2245,6 +2292,7 @@
 
                     fade.classList.add('fade-in');
                     setTimeout(() => {
+                        stopYouTubeVideo();
                         noticeText.innerHTML = "これにて体験版は終了となります。<br>完成版をお待ちください！";
                         noticeScreen.classList.add('show');
                         fade.classList.remove('fade-in');
@@ -2252,6 +2300,7 @@
                         setTimeout(() => {
                             fade.classList.add('fade-in');
                             setTimeout(() => {
+                                stopYouTubeVideo();
                                 clearAllShakes();
                                 noticeScreen.classList.remove('show');
                                 document.getElementById('song-detail-screen').classList.add('hidden');
@@ -2279,11 +2328,13 @@
             clearAllShakes();
             document.getElementById('music-screen').classList.add('hidden');
             document.getElementById('song-detail-screen').classList.remove('hidden');
+            startYouTubeVideo();
             updateQ10Status();
             updateModeSwitchVisibility();
         }
 
         function closeSongDetail() {
+            stopYouTubeVideo();
             clearAllShakes();
             document.getElementById('song-detail-screen').classList.add('hidden');
             document.getElementById('music-screen').classList.remove('hidden');
@@ -2299,6 +2350,7 @@
             document.getElementById('problem-screen').classList.add('hidden');
             document.getElementById('music-screen').classList.add('hidden');
             document.getElementById('song-detail-screen').classList.remove('hidden');
+            startYouTubeVideo();
             updateQ10Status();
             updateModeSwitchVisibility();
         }
@@ -2351,6 +2403,7 @@
         }
 
         function proceedStartGame() {
+            stopYouTubeVideo();
             clearAllShakes();
             mode = 'main';
             appMode = 'riddle';
@@ -2439,6 +2492,7 @@
         }
 
         function loadGame() {
+            stopYouTubeVideo();
             mode = 'main';
             appMode = 'riddle';
             const hasData = Object.values(mainClearedStatus).some(Boolean);
@@ -2472,6 +2526,7 @@
         }
 
         function openProblemSelect() {
+            stopYouTubeVideo();
             clearAllShakes();
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('story-box').classList.remove('show');
@@ -2480,6 +2535,7 @@
         }
 
         function backToTitle() {
+            stopYouTubeVideo();
             clearAllShakes();
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.add('hidden');
@@ -2489,6 +2545,7 @@
         }
 
         function backToSelect() {
+            stopYouTubeVideo();
             clearAllShakes();
             document.getElementById('problem-screen').classList.add('hidden');
             document.getElementById('music-screen').classList.add('hidden');
@@ -2562,6 +2619,7 @@
         }
 
         function loadPreviewProblem(num) {
+            stopYouTubeVideo();
             clearAllShakes();
             mode = 'preview';
             currentProblem = num;
@@ -2612,6 +2670,7 @@
         }
 
         function loadProblem(num) {
+            stopYouTubeVideo();
             clearAllShakes();
             mode = 'main';
             currentProblem = num;

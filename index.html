@@ -128,7 +128,7 @@
             justify-content: center;
             align-items: center;
             z-index: 15;
-            padding: clamp(8px, 3cqh, 36px) clamp(10px, 4cqw, 48px);
+            padding: clamp(8px, 3cqh, 36px) clamp(6px, 2cqw, 48px);
             box-sizing: border-box;
             text-align: center;
             opacity: 0;
@@ -143,10 +143,11 @@
 
         .notice-text {
             color: #ffffff;
-            font-size: clamp(9px, 2cqw, 30px);
+            font-size: clamp(7.5px, 2.05cqw, 30px);
             line-height: 1.65;
-            letter-spacing: 0.02em;
-            max-width: 94%;
+            letter-spacing: 0.01em;
+            max-width: 100%;
+            white-space: nowrap;
         }
 
         #custom-modal {
@@ -574,6 +575,155 @@
         .problem-content.cleared-effect {
             background: rgba(11, 15, 25, 0.85);
             border-color: rgba(46, 160, 67, 0.5);
+        }
+
+        .q-prompt {
+            font-size: clamp(9.5px, 1.65cqw, 20px);
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .q-note {
+            font-size: clamp(8.5px, 1.3cqw, 15px);
+            line-height: 1.25;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        .q2-boards {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: clamp(8px, 1.8cqw, 16px);
+            font-size: clamp(10px, 1.75cqw, 22px);
+            line-height: 1.1;
+            width: 100%;
+        }
+
+        .q2-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1em);
+            gap: clamp(1px, 0.2cqw, 2px);
+            text-align: center;
+            align-items: center;
+            line-height: 1.05;
+        }
+
+        .q2-arrow {
+            font-size: 0.7em;
+            line-height: 1;
+        }
+
+        .q2-divider {
+            border-left: 1px dashed rgba(255, 255, 255, 0.7);
+            align-self: stretch;
+            width: 0;
+        }
+
+        .q4-diagrams {
+            display: flex;
+            justify-content: center;
+            gap: clamp(18px, 4.5cqw, 44px);
+            margin-top: clamp(1px, 0.5cqh, 4px);
+        }
+
+        .q4-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .q4-svg {
+            width: clamp(28px, 5cqw, 52px);
+            height: clamp(28px, 5cqw, 52px);
+            display: block;
+            margin-bottom: clamp(1px, 0.3cqh, 2px);
+            overflow: visible;
+        }
+
+        .q4-row-sub,
+        .q4-row-label {
+            display: flex;
+            width: clamp(28px, 5cqw, 52px);
+            justify-content: space-between;
+            font-size: clamp(9px, 1.55cqw, 19px);
+            line-height: 1.1;
+            padding: 0 clamp(2px, 0.3cqw, 4px);
+            box-sizing: border-box;
+        }
+
+        .q4-label-left {
+            display: inline-block;
+            color: #ffffff;
+            transform: translateX(-0.32em);
+        }
+
+        .q4-label-right {
+            display: inline-block;
+            color: #ffffff;
+            transform: translateX(0.32em);
+        }
+
+        .q5-eq {
+            font-size: clamp(9.5px, 1.75cqw, 21px);
+            text-align: center;
+            line-height: 1.65;
+        }
+
+        .q7-eq {
+            font-size: clamp(9.5px, 1.75cqw, 21px);
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .q8-diagrams {
+            display: flex;
+            justify-content: center;
+            gap: clamp(20px, 5cqw, 48px);
+            align-items: center;
+            margin-top: clamp(1px, 0.5cqh, 6px);
+        }
+
+        .q8-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(2px, 0.6cqh, 6px);
+        }
+
+        .q8-img {
+            width: clamp(26px, 4.8cqw, 52px);
+            height: clamp(26px, 4.8cqw, 52px);
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .q8-arrow-svg {
+            width: clamp(10px, 1.5cqw, 18px);
+            height: clamp(16px, 2.8cqw, 34px);
+            display: block;
+            overflow: visible;
+        }
+
+        .q8-label {
+            font-size: clamp(9.5px, 1.65cqw, 20px);
+            line-height: 1.15;
+            display: flex;
+            align-items: center;
+        }
+
+        .q8-box-a-text {
+            margin-right: 0.2em;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .q9-eq {
+            font-size: clamp(10px, 1.95cqw, 23px);
+            text-align: center;
+            line-height: 1.65;
+            letter-spacing: 0.05em;
         }
 
         .q2-head-group {
@@ -1089,13 +1239,13 @@
             flex-direction: column;
             align-items: center;
             width: 100%;
-            margin-top: clamp(2px, 0.8cqh, 6px);
+            margin-top: clamp(1px, 0.8cqh, 6px);
         }
 
         .q6-title {
-            font-size: clamp(12px, 1.8cqw, 20px);
-            line-height: 1.3;
-            margin-bottom: clamp(4px, 1cqh, 8px);
+            font-size: clamp(10px, 1.8cqw, 20px);
+            line-height: 1.25;
+            margin-bottom: clamp(3px, 1cqh, 8px);
             text-align: center;
         }
 
@@ -1104,6 +1254,14 @@
             display: flex;
             flex-direction: column;
             align-items: stretch;
+            box-sizing: border-box;
+        }
+
+        .q6-left-col {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
             box-sizing: border-box;
         }
 
@@ -1339,7 +1497,7 @@
             flex-direction: column;
             gap: clamp(2px, 0.8cqh, 6px);
             align-items: center;
-            font-size: clamp(11px, 1.8cqw, 22px);
+            font-size: clamp(10px, 1.8cqw, 22px);
             margin-top: 0;
             text-align: center;
             width: 100%;
@@ -1347,7 +1505,7 @@
 
         .riddle-row {
             letter-spacing: 0.03em;
-            line-height: 1.4;
+            line-height: 1.35;
         }
 
         .dual-answer-box {
@@ -1442,16 +1600,16 @@
         .q3-table {
             border-collapse: collapse;
             table-layout: fixed;
-            width: min(100%, clamp(210px, 38cqw, 340px));
-            margin: clamp(2px, 0.6cqh, 6px) auto 0;
-            font-size: clamp(12px, 1.75cqw, 20px);
-            line-height: 1.3;
+            width: min(100%, clamp(190px, 38cqw, 340px));
+            margin: clamp(1px, 0.6cqh, 6px) auto 0;
+            font-size: clamp(9.5px, 1.6cqw, 20px);
+            line-height: 1.15;
         }
 
         .q3-table th,
         .q3-table td {
             width: 50%;
-            padding: clamp(4px, 0.9cqh, 8px) clamp(8px, 1.6cqw, 16px);
+            padding: clamp(1.5px, 0.7cqh, 8px) clamp(6px, 1.4cqw, 16px);
             text-align: center;
             white-space: nowrap;
             box-sizing: border-box;
@@ -1477,13 +1635,20 @@
             margin-bottom: clamp(2px, 0.8cqh, 6px);
         }
 
+        .q3-left-wrap {
+            position: relative;
+            width: 120px;
+            height: 98px;
+            flex-shrink: 0;
+        }
+
         .q3-left {
             position: relative;
             width: 120px;
             height: 98px;
             font-size: 16px;
             line-height: 1.2;
-            flex-shrink: 0;
+            transform-origin: top left;
         }
 
         .q3-right {
@@ -1493,10 +1658,107 @@
             border: 1px solid rgba(255, 255, 255, 0.4);
             padding: 5px 8px;
             border-radius: 4px;
-            font-size: clamp(10px, 1.5cqw, 14px);
+            font-size: clamp(9px, 1.4cqw, 14px);
             background: rgba(0, 0, 0, 0.3);
             text-align: left;
             flex-shrink: 0;
+        }
+
+        @container game (max-width: 600px) {
+            .q6-board {
+                width: 100%;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .q6-left-col {
+                width: 158px;
+                flex-shrink: 0;
+            }
+
+            .q6-header-row {
+                padding-left: 28px;
+                margin-bottom: 2px;
+                font-size: 9px;
+                line-height: 1.15;
+            }
+
+            .q6-main-area {
+                gap: 4px;
+            }
+
+            .q6-loop-wrap {
+                padding: 6px 0 2px;
+            }
+
+            .q6-rows {
+                gap: 2px;
+            }
+
+            .q6-row {
+                min-height: 13px;
+            }
+
+            .q6-cell,
+            .q6-cell-split,
+            .q6-eq {
+                font-size: 9px;
+                line-height: 1.15;
+                padding-bottom: 1px;
+                min-height: 13px;
+            }
+
+            .q6-subcell,
+            .q6-slash {
+                padding-bottom: 1px;
+                min-height: 13px;
+                line-height: 1.15;
+            }
+
+            .q6-note {
+                font-size: 8px;
+                line-height: 1.15;
+                margin-top: 2px;
+            }
+
+            .q6-clues {
+                width: auto;
+                padding-left: 0;
+                margin-top: 0;
+                gap: 4px;
+            }
+
+            .q6-clue-row {
+                gap: 3px;
+            }
+
+            .q6-clue-label {
+                width: 24px;
+                font-size: 9px;
+            }
+
+            .q6-blank-slot {
+                width: 14px;
+                height: 15px;
+                padding-bottom: 2px;
+            }
+
+            .q6-num-circle {
+                width: 12px;
+                height: 12px;
+                font-size: 8px;
+            }
+
+            .q3-left-wrap {
+                width: 90px;
+                height: 73.5px;
+            }
+
+            .q3-left {
+                transform: scale(0.75);
+            }
         }
 
         @keyframes shake {
@@ -1769,21 +2031,21 @@
                 info: "★☆☆☆☆",
                 isCustom: true,
                 lines: [
-                    "<div style='font-size:1.1rem; margin-bottom:4px;'>？に入る文字を答えなさい。</div>",
-                    `<div style="display:flex; justify-content:center; align-items:stretch; gap:14px; font-size:1.15rem; line-height:1.2; width:100%;">
-                        <div style="display:grid; grid-template-columns:1em 1em 1em 1em 1em; gap:2px; text-align:center; align-items:center;">
+                    "<div class='q-prompt'>？に入る文字を答えなさい。</div>",
+                    `<div class="q2-boards">
+                        <div class="q2-grid">
                             <div></div><div></div><div>像</div><div></div><div></div>
-                            <div></div><div></div><div style="font-size:0.8rem;">↑</div><div></div><div></div>
-                            <div>中</div><div style="font-size:0.8rem;">→</div><div>心</div><div style="font-size:0.8rem;">→</div><div>象</div>
-                            <div></div><div></div><div style="font-size:0.8rem;">↓</div><div></div><div></div>
+                            <div></div><div></div><div class="q2-arrow">↑</div><div></div><div></div>
+                            <div>中</div><div class="q2-arrow">→</div><div>心</div><div class="q2-arrow">→</div><div>象</div>
+                            <div></div><div></div><div class="q2-arrow">↓</div><div></div><div></div>
                             <div></div><div></div><div>臓</div><div></div><div></div>
                         </div>
-                        <div style="border-left:1px dashed rgba(255,255,255,0.7); align-self:stretch; width:0;"></div>
-                        <div style="display:grid; grid-template-columns:1em 1em 1em 1em 1em; gap:2px; text-align:center; align-items:center;">
+                        <div class="q2-divider"></div>
+                        <div class="q2-grid">
                             <div></div><div></div><div>引</div><div></div><div></div>
-                            <div></div><div></div><div style="font-size:0.8rem;">↓</div><div></div><div></div>
-                            <div>早</div><div style="font-size:0.8rem;">→</div><div>？</div><div style="font-size:0.8rem;">→</div><div>廃</div>
-                            <div></div><div></div><div style="font-size:0.8rem;">↓</div><div></div><div></div>
+                            <div></div><div></div><div class="q2-arrow">↓</div><div></div><div></div>
+                            <div>早</div><div class="q2-arrow">→</div><div>？</div><div class="q2-arrow">→</div><div>廃</div>
+                            <div></div><div></div><div class="q2-arrow">↓</div><div></div><div></div>
                             <div></div><div></div><div>嬰</div><div></div><div></div>
                         </div>
                     </div>`
@@ -1797,7 +2059,7 @@
                 info: "★★☆☆☆ / 知識必要",
                 isCustom: true,
                 lines: [
-                    "<div style='font-size:1.05rem; margin-bottom:4px; line-height:1.3;'>「ジョンソン」が「なし」に入るとき、<br>「ある」に共通するものを答えなさい。</div>",
+                    "<div class='q-prompt'>「ジョンソン」が「なし」に入るとき、<br>「ある」に共通するものを答えなさい。</div>",
                     `<table class="q3-table">
                         <thead>
                             <tr>
@@ -1830,10 +2092,10 @@
                 info: "★☆☆☆☆ / 知識必要",
                 isCustom: true,
                 lines: [
-                    "<div style='font-size:1.05rem; margin-bottom:4px; line-height:1.3; text-align: center;'>AとDが十二支に含まれるとき、<br>意味が対になる組み合わせを答えなさい。</div>",
-                    `<div style="display: flex; justify-content: center; gap: 40px; margin-top: 4px;">
-                        <div style="display: flex; flex-direction: column; align-items: center;">
-                            <svg width="48" height="48" viewBox="0 0 40 40" style="display: block; margin-bottom: 2px; overflow: visible;">
+                    "<div class='q-prompt'>AとDが十二支に含まれるとき、<br>意味が対になる組み合わせを答えなさい。</div>",
+                    `<div class="q4-diagrams">
+                        <div class="q4-item">
+                            <svg class="q4-svg" viewBox="0 0 40 40">
                                 <defs>
                                     <pattern id="blue-hatch-wood" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                                         <rect width="4" height="4" fill="rgba(59, 130, 246, 0.35)"/>
@@ -1846,15 +2108,15 @@
                                 <path d="M 20 20 Q 26 27 32 34" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
                                 <ellipse cx="20" cy="11.5" rx="13.5" ry="3.2" fill="url(#blue-hatch-wood)" stroke="#60a5fa" stroke-width="1"/>
                             </svg>
-                            <div style="display: flex; width: 48px; justify-content: space-between; font-size: 1.1rem; padding: 0 4px; box-sizing: border-box;">
+                            <div class="q4-row-sub">
                                 <span>↙</span><span>↘</span>
                             </div>
-                            <div style="display: flex; width: 48px; justify-content: space-between; font-size: 1.1rem; padding: 0 4px; box-sizing: border-box;">
-                                <span style="display: inline-block; color: #ffffff; transform: translateX(-6px);">A</span><span style="display: inline-block; color: #ffffff; transform: translateX(6px);">B</span>
+                            <div class="q4-row-label">
+                                <span class="q4-label-left">A</span><span class="q4-label-right">B</span>
                             </div>
                         </div>
-                        <div style="display: flex; flex-direction: column; align-items: center;">
-                            <svg width="48" height="48" viewBox="0 0 40 40" style="display: block; margin-bottom: 2px; overflow: visible;">
+                        <div class="q4-item">
+                            <svg class="q4-svg" viewBox="0 0 40 40">
                                 <defs>
                                     <pattern id="blue-hatch-self" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                                         <rect width="4" height="4" fill="rgba(59, 130, 246, 0.35)"/>
@@ -1864,11 +2126,11 @@
                                 <path d="M 11 9 L 29 9 L 29 21 L 11 21 L 11 33 L 28 33 Q 30 33 30 28" stroke="white" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
                                 <rect x="8.2" y="9.2" width="5.6" height="11.6" rx="2.8" fill="url(#blue-hatch-self)" stroke="#60a5fa" stroke-width="1"/>
                             </svg>
-                            <div style="display: flex; width: 48px; justify-content: space-between; font-size: 1.1rem; padding: 0 4px; box-sizing: border-box;">
+                            <div class="q4-row-sub">
                                 <span>↙</span><span>↘</span>
                             </div>
-                            <div style="display: flex; width: 48px; justify-content: space-between; font-size: 1.1rem; padding: 0 4px; box-sizing: border-box;">
-                                <span style="display: inline-block; color: #ffffff; transform: translateX(-6px);">C</span><span style="display: inline-block; color: #ffffff; transform: translateX(6px);">D</span>
+                            <div class="q4-row-label">
+                                <span class="q4-label-left">C</span><span class="q4-label-right">D</span>
                             </div>
                         </div>
                     </div>`
@@ -1881,8 +2143,8 @@
                 info: "★★☆☆☆ / 知識必要",
                 isCustom: true,
                 lines: [
-                    "<div style='font-size:1.1rem; margin-bottom:6px; text-align:center;'><span class='box-char'>12</span> が表す文字を答えなさい。</div>",
-                    "<div style='font-size:1.15rem; text-align:center; line-height:1.9;'>計画 ＋ <span class='box-char'>13</span> ＝ 板<br><span class='box-char'>1</span> ＋ 道 ＝ 離れて</div>"
+                    "<div class='q-prompt'><span class='box-char'>12</span> が表す文字を答えなさい。</div>",
+                    "<div class='q5-eq'>計画 ＋ <span class='box-char'>13</span> ＝ 板<br><span class='box-char'>1</span> ＋ 道 ＝ 離れて</div>"
                 ],
                 answers: ["Q", "q"],
                 placeholder: "英字で入力",
@@ -1896,53 +2158,55 @@
                     `<div class="q6-wrapper">
                         <div class="q6-title">①②③④⑤⑥⑦⑧ を答えなさい。</div>
                         <div class="q6-board">
-                            <div class="q6-header-row">
-                                <div class="q6-header-cell">日本語</div>
-                                <div class="q6-header-spacer"></div>
-                                <div class="q6-header-cell">English</div>
-                            </div>
-                            <div class="q6-main-area">
-                                <div class="q6-loop-wrap" aria-hidden="true">
-                                    <div class="q6-loop-diagram">
-                                        <span class="q6-loop-left-top"></span>
-                                        <span class="q6-loop-left-bottom"></span>
-                                        <svg class="q6-loop-head-right" viewBox="0 0 8 8">
-                                            <polygon points="1,1 7,4 1,7" fill="white"/>
-                                        </svg>
-                                        <span class="q6-loop-right-shaft"></span>
-                                        <svg class="q6-loop-head-down" viewBox="0 0 8 8">
-                                            <polygon points="1,1 7,1 4,7" fill="white"/>
-                                        </svg>
-                                    </div>
+                            <div class="q6-left-col">
+                                <div class="q6-header-row">
+                                    <div class="q6-header-cell">日本語</div>
+                                    <div class="q6-header-spacer"></div>
+                                    <div class="q6-header-cell">English</div>
                                 </div>
-                                <div class="q6-rows">
-                                    <div class="q6-row">
-                                        <div class="q6-cell">Ⅰ</div>
-                                        <div class="q6-eq">＝</div>
-                                        <div class="q6-cell"> </div>
-                                    </div>
-                                    <div class="q6-row">
-                                        <div class="q6-cell"> </div>
-                                        <div class="q6-eq">＝</div>
-                                        <div class="q6-cell">Ⅱ</div>
-                                    </div>
-                                    <div class="q6-row">
-                                        <div class="q6-cell">Ⅲ</div>
-                                        <div class="q6-eq">＝</div>
-                                        <div class="q6-cell-split">
-                                            <span class="q6-subcell">[A]</span>
-                                            <span class="q6-slash">/</span>
-                                            <span class="q6-subcell">[B]</span>
+                                <div class="q6-main-area">
+                                    <div class="q6-loop-wrap" aria-hidden="true">
+                                        <div class="q6-loop-diagram">
+                                            <span class="q6-loop-left-top"></span>
+                                            <span class="q6-loop-left-bottom"></span>
+                                            <svg class="q6-loop-head-right" viewBox="0 0 8 8">
+                                                <polygon points="1,1 7,4 1,7" fill="white"/>
+                                            </svg>
+                                            <span class="q6-loop-right-shaft"></span>
+                                            <svg class="q6-loop-head-down" viewBox="0 0 8 8">
+                                                <polygon points="1,1 7,1 4,7" fill="white"/>
+                                            </svg>
                                         </div>
                                     </div>
-                                    <div class="q6-row">
-                                        <div class="q6-cell"> </div>
-                                        <div class="q6-eq">＝</div>
-                                        <div class="q6-cell">Ⅳ</div>
+                                    <div class="q6-rows">
+                                        <div class="q6-row">
+                                            <div class="q6-cell">Ⅰ</div>
+                                            <div class="q6-eq">＝</div>
+                                            <div class="q6-cell"> </div>
+                                        </div>
+                                        <div class="q6-row">
+                                            <div class="q6-cell"> </div>
+                                            <div class="q6-eq">＝</div>
+                                            <div class="q6-cell">Ⅱ</div>
+                                        </div>
+                                        <div class="q6-row">
+                                            <div class="q6-cell">Ⅲ</div>
+                                            <div class="q6-eq">＝</div>
+                                            <div class="q6-cell-split">
+                                                <span class="q6-subcell">[A]</span>
+                                                <span class="q6-slash">/</span>
+                                                <span class="q6-subcell">[B]</span>
+                                            </div>
+                                        </div>
+                                        <div class="q6-row">
+                                            <div class="q6-cell"> </div>
+                                            <div class="q6-eq">＝</div>
+                                            <div class="q6-cell">Ⅳ</div>
+                                        </div>
                                     </div>
                                 </div>
+                                <div class="q6-note">※[A]は[B]より短い単語</div>
                             </div>
-                            <div class="q6-note">※[A]は[B]より短い単語</div>
                             <div class="q6-clues">
                                 <div class="q6-clue-row">
                                     <span class="q6-clue-label">Ⅰ...</span>
@@ -1988,13 +2252,13 @@
                 info: "★★★☆☆",
                 isCustom: true,
                 lines: [
-                    "<div style='font-size:1.1rem; margin-bottom:4px; text-align:center;'>？に入る文字を答えなさい。</div>",
-                    `<div style='font-size:1.2rem; text-align:center; line-height:1.8;'>
+                    "<div class='q-prompt'>？に入る文字を答えなさい。</div>",
+                    `<div class="q7-eq">
                         <span class="box-char">A</span> ＝ <span class="box-char">A</span> ＋ 艮<br>
                         <span class="box-char">A</span> － <span class="circle-char">B</span> ＝ <span class="box-char">C</span><br>
                         冖 ＋ <span class="box-char">C</span> ＋ <span class="circle-char">D</span> ＝ ？
                     </div>`,
-                    "<div style='font-size:0.95rem; text-align:center; margin-top:6px; opacity:0.8;'>(※ただし、◯には漢数字が入る)</div>"
+                    "<div class='q-note'>(※ただし、◯には漢数字が入る)</div>"
                 ],
                 answers: ["冥"],
                 placeholder: "漢字で入力",
@@ -2005,27 +2269,27 @@
                 info: "★★☆☆☆ / 知識必要",
                 isCustom: true,
                 lines: [
-                    "<div style='font-size:1.1rem; margin-bottom:4px; text-align:center;'>？に入る単語を答えなさい。</div>",
-                    `<div style="display:flex; justify-content:center; gap:45px; align-items:center; margin-top:6px;">
-                        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-                            <img src="images/cosmos.png" alt="コスモス" style="width:48px; height:48px; object-fit:cover; border-radius:4px; border:1px solid rgba(255,255,255,0.4);">
-                            <svg width="16" height="32" viewBox="0 0 12 24" style="display:block; overflow:visible;">
+                    "<div class='q-prompt'>？に入る単語を答えなさい。</div>",
+                    `<div class="q8-diagrams">
+                        <div class="q8-item">
+                            <img src="images/cosmos.png" alt="コスモス" class="q8-img">
+                            <svg class="q8-arrow-svg" viewBox="0 0 12 24">
                                 <line x1="6" y1="2" x2="6" y2="22" stroke="white" stroke-width="1.2" />
                                 <polyline points="2,6 6,2 10,6" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
                                 <polyline points="2,18 6,22 10,18" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
-                            <span style="font-size:1.2rem; margin-top:2px;">？</span>
+                            <span class="q8-label">？</span>
                         </div>
-                        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-                            <img src="images/rose.png" alt="ローズ" style="width:48px; height:48px; object-fit:cover; border-radius:4px; border:1px solid rgba(255,255,255,0.4);">
-                            <svg width="16" height="32" viewBox="0 0 12 24" style="display:block; overflow:visible;">
+                        <div class="q8-item">
+                            <img src="images/rose.png" alt="ローズ" class="q8-img">
+                            <svg class="q8-arrow-svg" viewBox="0 0 12 24">
                                 <line x1="6" y1="2" x2="6" y2="22" stroke="white" stroke-width="1.2" />
                                 <polyline points="2,6 6,2 10,6" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
                                 <polyline points="2,18 6,22 10,18" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
-                            <span style="font-size:1.1rem; margin-top:2px; display:flex; align-items:center;">
+                            <span class="q8-label">
                                 <span style="position:relative; display:inline-flex; align-items:center;">
-                                    <span id="q8-box-a" style="margin-right:4px; font-size:1.25rem; font-weight:bold;" onclick="closeQ8Tooltip()">[A]</span>
+                                    <span id="q8-box-a" class="q8-box-a-text" onclick="closeQ8Tooltip()">[A]</span>
                                     <div id="q8-tooltip-container" class="q8-tooltip hidden" onclick="closeQ8Tooltip()">
                                         ※以前の問題の情報が必要になる時があります。<br><span style="font-size:0.85em; opacity:0.8;">(タップして閉じる)</span>
                                     </div>
@@ -2043,11 +2307,11 @@
                 info: "★★★☆☆ / 検索推奨",
                 isCustom: true,
                 lines: [
-                    "<div style='font-size:1.05rem; margin-bottom:6px; text-align:center;'>{ }内を並び替えるとき、並び替えた単語を答えなさい。</div>",
-                    `<div style='font-size:1.3rem; text-align:center; line-height:1.7; letter-spacing:1px;'>
+                    "<div class='q-prompt'>{ }内を並び替えるとき、並び替えた単語を答えなさい。</div>",
+                    `<div class="q9-eq">
                         { <span class="box-char">12</span> + _im + _rgue - <span class="box-char">1</span> }
                     </div>`,
-                    `<div style='font-size:0.95rem; text-align:center; margin-top:6px; opacity:0.8;'>(※_にはどちらも<span style="position:relative; display:inline-flex; align-items:center;"><span id="q9-box-sheep" onclick="closeQ9Tooltip()">「ひつじ」</span><div id="q9-tooltip-container" class="q8-tooltip hidden" onclick="closeQ9Tooltip()">どこかで見たような…<br><span style="font-size:0.85em; opacity:0.8;">(タップして閉じる)</span></div></span>が入る)</div>`
+                    `<div class="q-note">(※_にはどちらも<span style="position:relative; display:inline-flex; align-items:center;"><span id="q9-box-sheep" onclick="closeQ9Tooltip()">「ひつじ」</span><div id="q9-tooltip-container" class="q8-tooltip hidden" onclick="closeQ9Tooltip()">どこかで見たような…<br><span style="font-size:0.85em; opacity:0.8;">(タップして閉じる)</span></div></span>が入る)</div>`
                 ],
                 answers: ["QUAGMIRE", "quagmire", "Quagmire"],
                 placeholder: "英字で入力",
@@ -2084,35 +2348,37 @@
                     "? に入る単語を答えなさい。",
                     `
                     <div class="q3-wrapper">
-                        <div class="q3-left">
-                            <div style="position: absolute; top: 39px; left: -16px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center; font-size: 1.3em; font-weight: bold;">?</div>
-                            <svg style="position: absolute; top: 0; left: 0; width: 120px; height: 98px; overflow: visible; pointer-events: none;" viewBox="0 0 120 98" aria-hidden="true">
-                                <path d="M 42 87.6 L 6 87.6 L 6 9.6 L 23 9.6" fill="none" stroke="white" stroke-width="1.2"/>
-                                <polygon points="20,6.6 26,9.6 20,12.6" fill="white"/>
-                                <line x1="51" y1="23.1" x2="51" y2="35.1" stroke="white" stroke-width="1.2"/>
-                                <line x1="55" y1="23.1" x2="55" y2="35.1" stroke="white" stroke-width="1.2"/>
-                                <line x1="51" y1="62.1" x2="51" y2="74.1" stroke="white" stroke-width="1.2"/>
-                                <line x1="55" y1="62.1" x2="55" y2="74.1" stroke="white" stroke-width="1.2"/>
-                                <line x1="63.6" y1="45.1" x2="85.4" y2="38.1" stroke="white" stroke-width="1.2"/>
-                                <polyline points="65.8,41.6 63.0,45.3 67.4,46.7" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <polyline points="83.2,41.6 86.0,37.9 81.6,36.5" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <line x1="63.2" y1="51.2" x2="70.8" y2="53.2" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
-                                <line x1="78.2" y1="55.0" x2="85.8" y2="57.0" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
-                                <line x1="72.1" y1="51.7" x2="76.9" y2="56.5" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
-                                <line x1="76.9" y1="51.7" x2="72.1" y2="56.5" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
-                                <line x1="63.5" y1="87.6" x2="70.7" y2="87.6" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
-                                <line x1="78.3" y1="87.6" x2="85.5" y2="87.6" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
-                                <line x1="72.1" y1="85.2" x2="76.9" y2="90.0" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
-                                <line x1="76.9" y1="85.2" x2="72.1" y2="90.0" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
-                            </svg>
-                            <div style="position: absolute; top: 0px; left: 53px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 48px; height: 19.2px; white-space: nowrap;">
-                                <span style="display: inline-flex; justify-content: center; align-items: center; width: 16px;">①</span><span style="display: inline-flex; justify-content: center; align-items: center; width: 16px;">〇</span><span style="display: inline-flex; justify-content: center; align-items: center; width: 16px;">〇</span>
+                        <div class="q3-left-wrap">
+                            <div class="q3-left">
+                                <div style="position: absolute; top: 39px; left: -16px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center; font-size: 1.3em; font-weight: bold;">?</div>
+                                <svg style="position: absolute; top: 0; left: 0; width: 120px; height: 98px; overflow: visible; pointer-events: none;" viewBox="0 0 120 98" aria-hidden="true">
+                                    <path d="M 42 87.6 L 6 87.6 L 6 9.6 L 23 9.6" fill="none" stroke="white" stroke-width="1.2"/>
+                                    <polygon points="20,6.6 26,9.6 20,12.6" fill="white"/>
+                                    <line x1="51" y1="23.1" x2="51" y2="35.1" stroke="white" stroke-width="1.2"/>
+                                    <line x1="55" y1="23.1" x2="55" y2="35.1" stroke="white" stroke-width="1.2"/>
+                                    <line x1="51" y1="62.1" x2="51" y2="74.1" stroke="white" stroke-width="1.2"/>
+                                    <line x1="55" y1="62.1" x2="55" y2="74.1" stroke="white" stroke-width="1.2"/>
+                                    <line x1="63.6" y1="45.1" x2="85.4" y2="38.1" stroke="white" stroke-width="1.2"/>
+                                    <polyline points="65.8,41.6 63.0,45.3 67.4,46.7" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <polyline points="83.2,41.6 86.0,37.9 81.6,36.5" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <line x1="63.2" y1="51.2" x2="70.8" y2="53.2" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                                    <line x1="78.2" y1="55.0" x2="85.8" y2="57.0" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                                    <line x1="72.1" y1="51.7" x2="76.9" y2="56.5" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+                                    <line x1="76.9" y1="51.7" x2="72.1" y2="56.5" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+                                    <line x1="63.5" y1="87.6" x2="70.7" y2="87.6" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                                    <line x1="78.3" y1="87.6" x2="85.5" y2="87.6" stroke="white" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                                    <line x1="72.1" y1="85.2" x2="76.9" y2="90.0" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+                                    <line x1="76.9" y1="85.2" x2="72.1" y2="90.0" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+                                </svg>
+                                <div style="position: absolute; top: 0px; left: 53px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 48px; height: 19.2px; white-space: nowrap;">
+                                    <span style="display: inline-flex; justify-content: center; align-items: center; width: 16px;">①</span><span style="display: inline-flex; justify-content: center; align-items: center; width: 16px;">〇</span><span style="display: inline-flex; justify-content: center; align-items: center; width: 16px;">〇</span>
+                                </div>
+                                <div style="position: absolute; top: 39px; left: 45px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center;">①</div>
+                                <div style="position: absolute; top: 78px; left: 45px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center;">②</div>
+                                <div style="position: absolute; top: 25px; left: 88px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center;">③</div>
+                                <div style="position: absolute; top: 50px; left: 88px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center;">④</div>
+                                <div style="position: absolute; top: 78px; left: 88px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center;">⑤</div>
                             </div>
-                            <div style="position: absolute; top: 39px; left: 45px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center;">①</div>
-                            <div style="position: absolute; top: 78px; left: 45px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center;">②</div>
-                            <div style="position: absolute; top: 25px; left: 88px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center;">③</div>
-                            <div style="position: absolute; top: 50px; left: 88px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center;">④</div>
-                            <div style="position: absolute; top: 78px; left: 88px; width: 16px; height: 19.2px; display: flex; align-items: center; justify-content: center;">⑤</div>
                         </div>
                         <div class="q3-right">
                             <div style="line-height: 1.25;">⑤には③が含まれ、<br>②には①が含まれる。</div>
@@ -2701,7 +2967,7 @@
                 else btnNext.style.visibility = 'visible';
             }
 
-            let html = p.isCustom ? p.lines.join("<br>") : p.lines.map(line => `<div class="riddle-row">${line}</div>`).join("");
+            let html = p.isCustom ? p.lines.join("") : p.lines.map(line => `<div class="riddle-row">${line}</div>`).join("");
             document.getElementById('prob-text-container').innerHTML = html;
 
             if (num === 1 && !tooltipsShown[1]) {

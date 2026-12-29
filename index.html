@@ -26,6 +26,8 @@
             overflow: hidden;
             font-family: sans-serif;
             overscroll-behavior: none;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         body {
@@ -38,6 +40,16 @@
             height: 100dvh;
             padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
             box-sizing: border-box;
+        }
+
+        #game-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
         }
 
         #game-container {
@@ -63,6 +75,17 @@
             border-radius: 4px;
             background-color: #000;
             margin: auto;
+        }
+
+        #game-container.scaled-mode {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 1024px;
+            height: 576px;
+            margin: 0;
+            transform-origin: center center;
+            flex-shrink: 0;
         }
 
         .bg-wrapper {
@@ -528,7 +551,7 @@
             background-color: rgba(110, 118, 129, 0.9) !important;
             border-color: rgba(255, 255, 255, 0.4);
         }
-
+3-2. CSS（後半）
         .problem-content {
             width: 88%;
             max-height: 96%;
@@ -701,7 +724,7 @@
 
         .q8-arrow-svg {
             width: clamp(10px, 1.5cqw, 18px);
-            height: clamp(16px, 2.8cqw, 34px);
+            height: clamp(16px, 2.8cqh, 34px);
             display: block;
             overflow: visible;
         }
@@ -1011,7 +1034,7 @@
 
         .song-q10-question {
             font-size: clamp(9px, 1.45cqw, 17px);
-            margin-bottom: clamp(4px, 1.2cqh, 10px);
+            margin-bottom: clamp(8px, 2cqh, 16px);
             line-height: 1.4;
         }
 
@@ -1499,8 +1522,18 @@
             align-items: center;
             font-size: clamp(10px, 1.8cqw, 22px);
             margin-top: 0;
+            margin-bottom: clamp(8px, 1.8cqh, 14px);
             text-align: center;
             width: 100%;
+        }
+
+        .problem-body.no-extra-gap {
+            margin-bottom: 0;
+        }
+
+        .problem-body > .q-prompt,
+        .problem-body > .riddle-row:first-child {
+            margin-bottom: clamp(10px, 2.4cqh, 18px);
         }
 
         .riddle-row {
@@ -1664,103 +1697,6 @@
             flex-shrink: 0;
         }
 
-        @container game (max-width: 600px) {
-            .q6-board {
-                width: 100%;
-                flex-direction: row;
-                align-items: center;
-                justify-content: center;
-                gap: 10px;
-            }
-
-            .q6-left-col {
-                width: 158px;
-                flex-shrink: 0;
-            }
-
-            .q6-header-row {
-                padding-left: 28px;
-                margin-bottom: 2px;
-                font-size: 9px;
-                line-height: 1.15;
-            }
-
-            .q6-main-area {
-                gap: 4px;
-            }
-
-            .q6-loop-wrap {
-                padding: 6px 0 2px;
-            }
-
-            .q6-rows {
-                gap: 2px;
-            }
-
-            .q6-row {
-                min-height: 13px;
-            }
-
-            .q6-cell,
-            .q6-cell-split,
-            .q6-eq {
-                font-size: 9px;
-                line-height: 1.15;
-                padding-bottom: 1px;
-                min-height: 13px;
-            }
-
-            .q6-subcell,
-            .q6-slash {
-                padding-bottom: 1px;
-                min-height: 13px;
-                line-height: 1.15;
-            }
-
-            .q6-note {
-                font-size: 8px;
-                line-height: 1.15;
-                margin-top: 2px;
-            }
-
-            .q6-clues {
-                width: auto;
-                padding-left: 0;
-                margin-top: 0;
-                gap: 4px;
-            }
-
-            .q6-clue-row {
-                gap: 3px;
-            }
-
-            .q6-clue-label {
-                width: 24px;
-                font-size: 9px;
-            }
-
-            .q6-blank-slot {
-                width: 14px;
-                height: 15px;
-                padding-bottom: 2px;
-            }
-
-            .q6-num-circle {
-                width: 12px;
-                height: 12px;
-                font-size: 8px;
-            }
-
-            .q3-left-wrap {
-                width: 90px;
-                height: 73.5px;
-            }
-
-            .q3-left {
-                transform: scale(0.75);
-            }
-        }
-
         @keyframes shake {
             0% { transform: translateX(0); }
             20% { transform: translateX(-4px); }
@@ -1775,182 +1711,209 @@
         }
     </style>
 </head>
+3-3. HTML本文（body）
 <body onclick="handleGlobalClick(event)">
 
-    <div id="game-container">
-        <div class="bg-wrapper">
-            <img src="images/background-1.png" alt="背景" class="bg-image" id="bg-element">
-        </div>
-        <img src="images/moon.png" alt="月" class="moon-image" id="moon-element">
-
-        <div id="fade-overlay"></div>
-
-        <div id="notice-screen">
-            <div class="notice-text">
-                この作品はフィクションであり、<br>
-                ユリイ・カノン様の楽曲からインスピレーションを得て制作された二次創作ですが、<br>
-                ユリイ・カノン様の楽曲にて展開されているストーリーとは無関係です。
+    <div id="game-stage">
+        <div id="game-container">
+            <div class="bg-wrapper">
+                <img src="images/background-1.png" alt="背景" class="bg-image" id="bg-element">
             </div>
-        </div>
+            <img src="images/moon.png" alt="月" class="moon-image" id="moon-element">
 
-        <div id="custom-modal" class="hidden">
-            <div class="modal-box">
-                <div id="modal-message" class="modal-text single-line">データをリセットしますか？</div>
-                <div id="modal-confirm-btns" class="modal-buttons">
-                    <button class="modal-btn yes" onclick="confirmReset(true)">はい</button>
-                    <button class="modal-btn" onclick="confirmReset(false)">いいえ</button>
-                </div>
-                <div id="modal-alert-btns" class="modal-buttons hidden">
-                    <button class="modal-btn" onclick="closeModal()">閉じる</button>
+            <div id="fade-overlay"></div>
+
+            <div id="notice-screen">
+                <div class="notice-text">
+                    この作品はフィクションであり、<br>
+                    ユリイ・カノン様の楽曲からインスピレーションを得て制作された二次創作ですが、<br>
+                    ユリイ・カノン様の楽曲にて展開されているストーリーとは無関係です。
                 </div>
             </div>
-        </div>
 
-        <div id="story-box">
-            <span id="story-text"></span>
-            <span class="story-indicator">▼</span>
-        </div>
-
-        <div id="title-screen" class="screen">
-            <div class="title-overlay" id="title-overlay-box">
-                <h1>Reverse The Curse</h1>
-                <div class="menu-buttons">
-                    <button class="menu-btn" onclick="startGame()">はじめから</button>
-                    <button class="menu-btn" onclick="loadGame()">つづきから</button>
-                    <button class="menu-btn" onclick="postX()">Xにポスト</button>
+            <div id="custom-modal" class="hidden">
+                <div class="modal-box">
+                    <div id="modal-message" class="modal-text single-line">データをリセットしますか？</div>
+                    <div id="modal-confirm-btns" class="modal-buttons">
+                        <button class="modal-btn yes" onclick="confirmReset(true)">はい</button>
+                        <button class="modal-btn" onclick="confirmReset(false)">いいえ</button>
+                    </div>
+                    <div id="modal-alert-btns" class="modal-buttons hidden">
+                        <button class="modal-btn" onclick="closeModal()">閉じる</button>
+                    </div>
                 </div>
             </div>
-            <div class="bottom-left-actions">
-                <a href="https://x.com/pon0224_" target="_blank" rel="noopener noreferrer" class="creator-btn" aria-label="作者のX（ヒント・感想）">
-                    <img src="images/icon.png" alt="作者アイコン" class="creator-icon">
-                    <span class="creator-btn-text">
-                        <span class="creator-btn-label">作者のX</span>
-                        <span class="creator-btn-sub">ヒント・感想</span>
-                    </span>
-                </a>
-                <button type="button" class="about-btn" onclick="openAboutModal()">この作品について</button>
-            </div>
-            <button class="extra-btn" onclick="openProblemSelect()">先行問題</button>
-        </div>
 
-        <div id="select-screen" class="screen hidden">
-            <button class="back-btn" onclick="event.stopPropagation(); backToTitle()">戻る</button>
-            <div class="select-content">
-                <div class="select-title">問題を選択してください</div>
-                <div class="problem-list">
-                    <button class="prob-select-btn" id="btn-p1" onclick="loadPreviewProblem(1)">先行問題 問1</button>
-                    <button class="prob-select-btn" id="btn-p2" onclick="loadPreviewProblem(2)">先行問題 問2</button>
-                    <button class="prob-select-btn" id="btn-p3" onclick="loadPreviewProblem(3)">先行問題 問3</button>
+            <div id="story-box">
+                <span id="story-text"></span>
+                <span class="story-indicator">▼</span>
+            </div>
+
+            <div id="title-screen" class="screen">
+                <div class="title-overlay" id="title-overlay-box">
+                    <h1>Reverse The Curse</h1>
+                    <div class="menu-buttons">
+                        <button class="menu-btn" onclick="startGame()">はじめから</button>
+                        <button class="menu-btn" onclick="loadGame()">つづきから</button>
+                        <button class="menu-btn" onclick="postX()">Xにポスト</button>
+                    </div>
+                </div>
+                <div class="bottom-left-actions">
+                    <a href="https://x.com/pon0224_" target="_blank" rel="noopener noreferrer" class="creator-btn" aria-label="作者のX（ヒント・感想）">
+                        <img src="images/icon.png" alt="作者アイコン" class="creator-icon">
+                        <span class="creator-btn-text">
+                            <span class="creator-btn-label">作者のX</span>
+                            <span class="creator-btn-sub">ヒント・感想</span>
+                        </span>
+                    </a>
+                    <button type="button" class="about-btn" onclick="openAboutModal()">この作品について</button>
+                </div>
+                <button class="extra-btn" onclick="openProblemSelect()">先行問題</button>
+            </div>
+
+            <div id="select-screen" class="screen hidden">
+                <button class="back-btn" onclick="event.stopPropagation(); backToTitle()">戻る</button>
+                <div class="select-content">
+                    <div class="select-title">問題を選択してください</div>
+                    <div class="problem-list">
+                        <button class="prob-select-btn" id="btn-p1" onclick="loadPreviewProblem(1)">先行問題 問1</button>
+                        <button class="prob-select-btn" id="btn-p2" onclick="loadPreviewProblem(2)">先行問題 問2</button>
+                        <button class="prob-select-btn" id="btn-p3" onclick="loadPreviewProblem(3)">先行問題 問3</button>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div id="problem-screen" class="screen hidden">
-            <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
-            <div id="song-screen-unlock" class="mode-switch-container hidden">
-                <button id="mode-switch-btn" class="mode-switch-btn" onclick="event.stopPropagation(); closeSongTooltip(); toggleAppMode()">楽曲画面へ</button>
-                <div id="song-tooltip" class="hidden" onclick="event.stopPropagation(); closeSongTooltip()">思い出した楽曲とその謎を見ることができます。<br><span style="font-size:0.82em; opacity:0.8;">(タップして閉じる)</span></div>
-            </div>
+            <div id="problem-screen" class="screen hidden">
+                <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
+                <div id="song-screen-unlock" class="mode-switch-container hidden">
+                    <button id="mode-switch-btn" class="mode-switch-btn" onclick="event.stopPropagation(); closeSongTooltip(); toggleAppMode()">楽曲画面へ</button>
+                    <div id="song-tooltip" class="hidden" onclick="event.stopPropagation(); closeSongTooltip()">思い出した楽曲とその謎を見ることができます。<br><span style="font-size:0.82em; opacity:0.8;">(タップして閉じる)</span></div>
+                </div>
 
-            <button id="btn-prev" class="side-nav-btn" onclick="goPrev()">◁</button>
-            <button id="btn-next" class="side-nav-btn" onclick="goNext()">▷</button>
+                <button id="btn-prev" class="side-nav-btn" onclick="goPrev()">◁</button>
+                <button id="btn-next" class="side-nav-btn" onclick="goNext()">▷</button>
 
-            <div id="problem-box" class="problem-content">
-                <div class="tabs-container hidden" id="tabs-container"></div>
+                <div id="problem-box" class="problem-content">
+                    <div class="tabs-container hidden" id="tabs-container"></div>
 
-                <div class="problem-scroll-area" id="problem-scroll-area">
-                    <div class="problem-header">
-                        <div style="display: flex; align-items: center; gap: 6px;">
-                            <span id="prob-title">問1</span>
-                            <span id="q4-5-link-area" class="hidden">
-                                <span class="link-icon-inline no-underline" onclick="goToProblemFromLink(event, 9)"><span>→</span><span class="link-text-underline">問9</span></span>
-                            </span>
-                            <span id="q9-link-area" class="hidden">
-                                <span class="link-icon-inline" onclick="openSongDetailFromLink(event)">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>逆転劇
+                    <div class="problem-scroll-area" id="problem-scroll-area">
+                        <div class="problem-header">
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span id="prob-title">問1</span>
+                                <span id="q4-5-link-area" class="hidden">
+                                    <span class="link-icon-inline no-underline" onclick="goToProblemFromLink(event, 9)"><span>→</span><span class="link-text-underline">問9</span></span>
                                 </span>
-                            </span>
+                                <span id="q9-link-area" class="hidden">
+                                    <span class="link-icon-inline" onclick="openSongDetailFromLink(event)">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>逆転劇
+                                    </span>
+                                </span>
+                            </div>
+                            <span id="prob-info">★★☆☆☆</span>
+
+                            <div id="tooltip-container" class="hidden" onclick="closeTooltip()">
+                                <span id="tooltip-text"></span>
+                            </div>
                         </div>
-                        <span id="prob-info">★★☆☆☆</span>
 
-                        <div id="tooltip-container" class="hidden" onclick="closeTooltip()">
-                            <span id="tooltip-text"></span>
+                        <div class="problem-body" id="prob-text-container"></div>
+
+                        <div id="single-answer-box" class="answer-box">
+                            <input type="text" id="user-answer" class="answer-input" placeholder="入力">
+                            <button class="answer-btn" onclick="checkAnswer()">解答</button>
                         </div>
-                    </div>
 
-                    <div class="problem-body" id="prob-text-container"></div>
-
-                    <div id="single-answer-box" class="answer-box">
-                        <input type="text" id="user-answer" class="answer-input" placeholder="入力">
-                        <button class="answer-btn" onclick="checkAnswer()">解答</button>
-                    </div>
-
-                    <div id="dual-answer-box" class="answer-box hidden">
-                        <div class="dual-answer-box">
-                            <select id="user-answer-1" class="dual-input">
-                                <option value="" selected disabled></option>
-                                <option value="A">A</option>
-                                <option value="B">B</option>
-                                <option value="C">C</option>
-                                <option value="D">D</option>
-                            </select>
-                            <span style="color:white; font-size: 1em;"> と </span>
-                            <select id="user-answer-2" class="dual-input">
-                                <option value="" selected disabled></option>
-                                <option value="A">A</option>
-                                <option value="B">B</option>
-                                <option value="C">C</option>
-                                <option value="D">D</option>
-                            </select>
+                        <div id="dual-answer-box" class="answer-box hidden">
+                            <div class="dual-answer-box">
+                                <select id="user-answer-1" class="dual-input">
+                                    <option value="" selected disabled></option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                </select>
+                                <span style="color:white; font-size: 1em;"> と </span>
+                                <select id="user-answer-2" class="dual-input">
+                                    <option value="" selected disabled></option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                </select>
+                            </div>
+                            <button class="answer-btn" onclick="checkAnswer()">解答</button>
                         </div>
-                        <button class="answer-btn" onclick="checkAnswer()">解答</button>
-                    </div>
 
-                    <div id="cleared-badge" class="cleared-badge"></div>
+                        <div id="cleared-badge" class="cleared-badge"></div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div id="music-screen" class="screen hidden">
-            <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
-            <button id="mode-switch-btn-2" class="mode-switch-btn standalone hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
+            <div id="music-screen" class="screen hidden">
+                <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
+                <button id="mode-switch-btn-2" class="mode-switch-btn standalone hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
 
-            <div class="music-screen-content">
-                <div class="music-list-title">楽曲一覧</div>
-                <div id="song-list-container" class="song-list-container"></div>
-            </div>
-        </div>
-
-        <div id="song-detail-screen" class="screen hidden">
-            <button class="back-btn" onclick="event.stopPropagation(); closeSongDetail()">戻る</button>
-            <button id="mode-switch-btn-3" class="mode-switch-btn standalone hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
-
-            <div class="music-screen-content song-detail-box">
-                <div class="song-detail-title">逆転劇</div>
-                <div class="song-detail-credits">
-                    作詞・作曲：ユリイ・カノン ／ 編曲：ユリイ・カノン, 廣澤優也
+                <div class="music-screen-content">
+                    <div class="music-list-title">楽曲一覧</div>
+                    <div id="song-list-container" class="song-list-container"></div>
                 </div>
-                <div class="song-detail-container">
-                    <div class="song-lyrics-pane" id="song-lyrics-text">
-                        <div class="youtube-wrapper" id="youtube-wrapper"></div>
-                    </div>
-                    <div class="song-q10-pane" id="q10-pane-content">
-                        <div class="song-q10-title">問10</div>
-                        <div class="song-q10-info">★☆☆☆☆ / 検索推奨</div>
-                        <div class="song-q10-question">「問9の答え」の類義語を歌詞から探し、答えなさい。</div>
+            </div>
 
-                        <div class="answer-box">
-                            <input type="text" id="q10-answer" class="answer-input" placeholder="漢字で入力">
-                            <button class="answer-btn" onclick="checkQ10Answer()">解答</button>
+            <div id="song-detail-screen" class="screen hidden">
+                <button class="back-btn" onclick="event.stopPropagation(); closeSongDetail()">戻る</button>
+                <button id="mode-switch-btn-3" class="mode-switch-btn standalone hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
+
+                <div class="music-screen-content song-detail-box">
+                    <div class="song-detail-title">逆転劇</div>
+                    <div class="song-detail-credits">
+                        作詞・作曲：ユリイ・カノン ／ 編曲：ユリイ・カノン, 廣澤優也
+                    </div>
+                    <div class="song-detail-container">
+                        <div class="song-lyrics-pane" id="song-lyrics-text">
+                            <div class="youtube-wrapper" id="youtube-wrapper"></div>
                         </div>
-                        <div id="q10-cleared-badge" class="cleared-badge"></div>
+                        <div class="song-q10-pane" id="q10-pane-content">
+                            <div class="song-q10-title">問10</div>
+                            <div class="song-q10-info">★☆☆☆☆ / 検索推奨</div>
+                            <div class="song-q10-question">「問9の答え」の類義語を歌詞から探し、答えなさい。</div>
+
+                            <div class="answer-box">
+                                <input type="text" id="q10-answer" class="answer-input" placeholder="漢字で入力">
+                                <button class="answer-btn" onclick="checkQ10Answer()">解答</button>
+                            </div>
+                            <div id="q10-cleared-badge" class="cleared-badge"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
+3-4. JavaScript（前半：制御・問題データ）
     <script>
+        const BASE_WIDTH = 1024;
+        const BASE_HEIGHT = 576;
+        const SCALE_BREAKPOINT_W = 768;
+        const SCALE_BREAKPOINT_H = 432;
+
+        function updateGameScale() {
+            const stage = document.getElementById('game-stage');
+            const container = document.getElementById('game-container');
+            if (!stage || !container) return;
+
+            const availableW = stage.clientWidth;
+            const availableH = stage.clientHeight;
+            if (availableW <= 0 || availableH <= 0) return;
+
+            if (availableW < SCALE_BREAKPOINT_W || availableH < SCALE_BREAKPOINT_H) {
+                const scale = Math.min(availableW / BASE_WIDTH, availableH / BASE_HEIGHT);
+                container.classList.add('scaled-mode');
+                container.style.transform = `translate(-50%, -50%) scale(${scale})`;
+            } else {
+                container.classList.remove('scaled-mode');
+                container.style.transform = '';
+            }
+        }
+
         const YOUTUBE_EMBED_SRC = "https://www.youtube.com/embed/I4hKvP2jS1g?si=cYwk77wAoVl01gV8&enablejsapi=1";
 
         function startYouTubeVideo() {
@@ -2154,6 +2117,7 @@
                 title: "問6",
                 info: "★★☆☆☆",
                 isCustom: true,
+                noExtraGap: true,
                 lines: [
                     `<div class="q6-wrapper">
                         <div class="q6-title">①②③④⑤⑥⑦⑧ を答えなさい。</div>
@@ -2345,7 +2309,7 @@
                 info: "★★★★☆",
                 isCustom: true,
                 lines: [
-                    "? に入る単語を答えなさい。",
+                    "<div class='q-prompt'>? に入る単語を答えなさい。</div>",
                     `
                     <div class="q3-wrapper">
                         <div class="q3-left-wrap">
@@ -2396,14 +2360,25 @@
                 isDual: false
             }
         };
+3-5. JavaScript（後半：イベント・描画・判定ロジック）
+        updateGameScale();
 
         window.addEventListener('DOMContentLoaded', () => {
+            updateGameScale();
             document.getElementById('user-answer').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') { checkAnswer(); }
             });
             document.getElementById('q10-answer').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') { checkQ10Answer(); }
             });
+        });
+
+        window.addEventListener('load', updateGameScale);
+        window.addEventListener('resize', updateGameScale);
+        window.addEventListener('orientationchange', () => {
+            updateGameScale();
+            setTimeout(updateGameScale, 150);
+            setTimeout(updateGameScale, 400);
         });
 
         window.addEventListener('keydown', (e) => {
@@ -2896,8 +2871,10 @@
             btnPrev.classList.add('hidden');
             btnNext.classList.add('hidden');
 
-            let html = p.isCustom ? p.lines.join("") : p.lines.map(line => `<div class="riddle-row">${line}</div>`).join("");
-            document.getElementById('prob-text-container').innerHTML = html;
+            const html = p.isCustom ? p.lines.join("") : p.lines.map(line => `<div class="riddle-row">${line}</div>`).join("");
+            const probTextContainer = document.getElementById('prob-text-container');
+            probTextContainer.innerHTML = html;
+            probTextContainer.classList.toggle('no-extra-gap', Boolean(p.noExtraGap));
 
             document.getElementById('single-answer-box').classList.remove('hidden');
             document.getElementById('dual-answer-box').classList.add('hidden');
@@ -2967,8 +2944,10 @@
                 else btnNext.style.visibility = 'visible';
             }
 
-            let html = p.isCustom ? p.lines.join("") : p.lines.map(line => `<div class="riddle-row">${line}</div>`).join("");
-            document.getElementById('prob-text-container').innerHTML = html;
+            const html = p.isCustom ? p.lines.join("") : p.lines.map(line => `<div class="riddle-row">${line}</div>`).join("");
+            const probTextContainer = document.getElementById('prob-text-container');
+            probTextContainer.innerHTML = html;
+            probTextContainer.classList.toggle('no-extra-gap', Boolean(p.noExtraGap));
 
             if (num === 1 && !tooltipsShown[1]) {
                 tooltipText.innerHTML = "※これは問題の難易度です。<br><span style='font-size:0.82em; opacity:0.8;'>(タップして閉じる)</span>";

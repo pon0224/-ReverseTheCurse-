@@ -1190,7 +1190,7 @@
 
         .q6-loop-right-shaft {
             position: absolute;
-            top: 1px;
+            top: 6px;
             bottom: 6px;
             left: 18.5px;
             width: 1px;
@@ -2275,41 +2275,24 @@
             const input = document.getElementById('q10-answer').value.trim();
             if (input === "") return;
             if (input === "隘路") {
+                const wasAlreadyCleared = mainClearedStatus[10];
                 document.getElementById('q10-cleared-badge').innerText = "クリア済み";
                 document.getElementById('q10-pane-content').classList.add('cleared-effect');
                 mainClearedStatus[10] = true;
                 localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
 
-                setTimeout(() => {
-                    const fade = document.getElementById('fade-overlay');
-                    const noticeScreen = document.getElementById('notice-screen');
-                    const noticeText = noticeScreen.querySelector('.notice-text');
-
-                    fade.classList.add('fade-in');
+                if (!wasAlreadyCleared) {
                     setTimeout(() => {
-                        stopYouTubeVideo();
-                        noticeText.innerHTML = "これにて体験版は終了となります。<br>完成版をお待ちください！";
-                        noticeScreen.classList.add('show');
-                        fade.classList.remove('fade-in');
-
-                        setTimeout(() => {
-                            fade.classList.add('fade-in');
-                            setTimeout(() => {
-                                stopYouTubeVideo();
-                                clearAllShakes();
-                                noticeScreen.classList.remove('show');
-                                document.getElementById('song-detail-screen').classList.add('hidden');
-                                document.getElementById('bg-element').src = 'images/background-1.png';
-                                document.getElementById('moon-element').classList.remove('game-started');
-                                document.getElementById('title-screen').classList.remove('hidden');
-                                fade.classList.remove('fade-in');
-                                setTimeout(() => {
-                                    noticeText.innerHTML = "この作品はフィクションであり、<br>ユリイ・カノン様の楽曲からインスピレーションを得て制作された二次創作ですが、<br>ユリイ・カノン様の楽曲にて展開されているストーリーとは無関係です。";
-                                }, 600);
-                            }, 600);
-                        }, 4000);
-                    }, 600);
-                }, 1500);
+                        if (appMode === 'music' && !document.getElementById('song-detail-screen').classList.contains('hidden')) {
+                            stopYouTubeVideo();
+                            clearAllShakes();
+                            document.getElementById('song-detail-screen').classList.add('hidden');
+                            storyStep = 40;
+                            document.getElementById('story-box').classList.add('show');
+                            typeText("「答えを見つけられぬまま惑える僕らを導け」");
+                        }
+                    }, 1000);
+                }
             } else {
                 const pane = document.getElementById('q10-pane-content');
                 pane.classList.remove('shake');
@@ -2440,7 +2423,7 @@
         }
 
         function handleGlobalClick(event) {
-            if ((storyStep >= 1 && storyStep <= 3) || (storyStep >= 10 && storyStep <= 11) || storyStep === 20 || (storyStep >= 30 && storyStep <= 31)) {
+            if ((storyStep >= 1 && storyStep <= 3) || (storyStep >= 10 && storyStep <= 11) || storyStep === 20 || (storyStep >= 30 && storyStep <= 31) || (storyStep >= 40 && storyStep <= 42)) {
                 if (event.target.closest('button') || event.target.closest('input') || event.target.closest('select') || event.target.closest('#custom-modal') || event.target.closest('#song-tooltip')) {
                     return;
                 }
@@ -2483,6 +2466,18 @@
                 storyStep = 0;
                 document.getElementById('story-box').classList.remove('show');
                 loadProblem(9);
+            } else if (storyStep === 40) {
+                storyStep = 41;
+                typeText("人生の答えは見つからず、私は彷徨っていた。");
+            } else if (storyStep === 41) {
+                storyStep = 42;
+                typeText("もし夢の中ならば迷うことなどなかっただろうに。");
+            } else if (storyStep === 42) {
+                storyStep = 0;
+                document.getElementById('story-box').classList.remove('show');
+                document.getElementById('music-screen').classList.remove('hidden');
+                updateMusicScreen();
+                updateModeSwitchVisibility();
             }
         }
 
